@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Process - Artisan Canvas</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+    /* Prevent horizontal scrolling */
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Navigation Container Styles - Enhanced Safety */
+    .nav-container {
+        background: linear-gradient(135deg, rgba(254, 252, 249, 0.95), rgba(245, 243, 248, 0.95));
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(184, 197, 214, 0.2);
+    }
+
+    /* Enhanced Navigation Safety Zone */
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        min-height: 80px;
+    }
+
+    /* Safe content spacing below navbar */
+    body {
+        padding-top: env(safe-area-inset-top);
+    }
+
+    /* Mobile Navigation Styles */
+    .hamburger {
+        width: 24px;
+        height: 24px;
+        position: relative;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hamburger span {
+        width: 20px;
+        height: 2px;
+        background: var(--color-text-primary);
+        margin: 2px 0;
+        transition: all 0.3s ease;
+        border-radius: 1px;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    .mobile-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: linear-gradient(135deg, rgba(254, 252, 249, 0.98), rgba(245, 243, 248, 0.98));
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(184, 197, 214, 0.2);
+        border-radius: 12px;
+        min-width: 200px;
+        box-shadow: 0 8px 32px rgba(45, 42, 50, 0.15);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        z-index: 1000;
+        margin-top: 8px;
+    }
+
+    .mobile-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .mobile-menu-item {
+        display: block;
+        padding: 12px 16px;
+        color: var(--color-text-secondary);
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.2s ease;
+        border-bottom: 1px solid rgba(184, 197, 214, 0.1);
+        white-space: nowrap;
+    }
+
+    .mobile-menu-item:last-child {
+        border-bottom: none;
+    }
+
+    .mobile-menu-item:hover {
+        background: rgba(230, 224, 240, 0.3);
+        color: var(--color-text-primary);
+    }
+
+    .mobile-menu-item.active {
+        color: var(--color-text-primary);
+        font-weight: 500;
+        background: rgba(212, 201, 227, 0.2);
+    }
+
+    /* Enhanced Responsive Navigation Links */
+    .nav-links {
+        flex-wrap: nowrap;
+        gap: 1.5rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-width: fit-content;
+    }
+
+    @media (max-width: 1200px) {
+        .nav-links {
+            gap: 1rem;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .nav-links {
+            gap: 0.8rem;
+        }
+        
+        .nav-links a {
+            font-size: 14px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+        }
+    }
+    
+    /* Process step animations */
+    .process-step {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+    }
+    
+    .process-step.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* Before/After slider */
+    .slider-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 1rem;
+    }
+    
+    .slider-handle {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(to bottom, #B8C5D6, #D4C9E3);
+        cursor: ew-resize;
+        z-index: 10;
+        box-shadow: 0 0 20px rgba(184, 197, 214, 0.5);
+    }
+    
+    .slider-handle::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 24px;
+        height: 24px;
+        background: #B8C5D6;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px rgba(45, 42, 50, 0.2);
+    }
+    
+    .before-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .after-image {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    /* Technique card hover effects */
+    .technique-card {
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .technique-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 12px 40px rgba(45, 42, 50, 0.15);
+    }
+    
+    /* Material showcase */
+    .material-item {
+        transition: all 0.3s ease;
+    }
+    
+    .material-item:hover {
+        transform: scale(1.05);
+    }
+    
+    /* Progress indicator */
+    .progress-line {
+        position: relative;
+        height: 2px;
+        background: rgba(184, 197, 214, 0.3);
+        border-radius: 1px;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(to right, #B8C5D6, #D4C9E3);
+        border-radius: 1px;
+        transition: width 0.6s ease-out;
+    }
+    
+    /* Enhanced Floating elements with navbar safety */
+    .floating-tool {
+        animation: gentle-float 8s ease-in-out infinite;
+        z-index: 1;
+    }
+    
+    .floating-tool:nth-child(1) {
+        animation-delay: 0s;
+    }
+    
+    .floating-tool:nth-child(2) {
+        animation-delay: -2s;
+    }
+    
+    .floating-tool:nth-child(3) {
+        animation-delay: -4s;
+    }
+    
+    @keyframes gentle-float {
+        0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+        }
+        25% {
+            transform: translateY(-15px) rotate(1deg);
+        }
+        50% {
+            transform: translateY(-8px) rotate(-0.5deg);
+        }
+        75% {
+            transform: translateY(-20px) rotate(0.5deg);
+        }
+    }
+    
+    /* Navigation reveal */
+    .nav-hidden {
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: all 0.4s ease;
+    }
+    
+    .nav-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* Gradient text effect */
+    .text-artistic-gradient {
+        background: linear-gradient(135deg, #8B7AA8, #B8C5D6, #D4C9E3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    /* Video overlay */
+    .video-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(45deg, rgba(184, 197, 214, 0.1), rgba(212, 201, 227, 0.1));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .video-container:hover .video-overlay {
+        opacity: 1;
+    }
+
+    /* Prevent horizontal scrolling */
+    html, body {
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+
+    /* Enhanced mobile responsiveness */
+    @media (max-width: 640px) {
+        .floating-tool {
+            display: none;
+        }
+        
+        .nav-container {
+            margin: 0 8px;
+        }
+    }
+</style>
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fartisanca1436back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.12"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="bg-background text-text-primary overflow-x-hidden">
+    
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 nav-visible" id="navigation">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+        <div class="nav-container rounded-2xl shadow-soft">
+            <div class="flex items-center justify-between px-6 py-3">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-300 to-accent-300 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-xl font-medium text-artistic-gradient">Artisan Canvas</span>
+                </div>
+                
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center nav-links">
+                    <a href="homepage.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">entrance</a>
+                    <a href="gallery.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">gallery chambers</a>
+                    <a href="about.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">artist's story</a>
+                    <a href="process.html" class="text-text-primary font-medium border-b-2 border-primary-300 whitespace-nowrap">creative process</a>
+                    <a href="available_works.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">collector's corner</a>
+                    <a href="journal.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">artist's journal</a>
+                    <a href="connect.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">connection space</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden relative">
+                    <button class="hamburger p-2 rounded-lg hover:bg-primary-100 transition-contemplative" id="mobileMenuBtn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    
+                    <!-- Mobile Menu -->
+                    <div class="mobile-menu" id="mobileMenu">
+                        <a href="homepage.html" class="mobile-menu-item">~ entrance ~</a>
+                        <a href="gallery.html" class="mobile-menu-item">~ gallery chambers ~</a>
+                        <a href="about.html" class="mobile-menu-item">~ artist's story ~</a>
+                        <a href="process.html" class="mobile-menu-item active">~ creative process ~</a>
+                        <a href="available_works.html" class="mobile-menu-item">~ collector's corner ~</a>
+                        <a href="journal.html" class="mobile-menu-item">~ artist's journal ~</a>
+                        <a href="connect.html" class="mobile-menu-item">~ connection space ~</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    
+<!-- Hero Section -->
+<section class="relative pt-40 pb-20 px-6 overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 bg-gradient-to-br from-background via-primary-50 to-surface-100"></div>
+    
+    <!-- Floating Tools -->
+    <div class="absolute inset-0">
+        <div class="floating-tool absolute top-32 left-12 w-16 h-16 opacity-60">
+            <img src="https://images.unsplash.com/photo-1728514231990-8bc7795d866f" 
+                 alt="Artist's paintbrush with soft bristles used for delicate color blending" 
+                 class="w-full h-full object-cover rounded-full shadow-organic"
+                 onerror="this.src='https://images.unsplash.com/photo-1669465894017-d4661f69f057'; this.onerror=null;">
+        </div>
+        <div class="floating-tool absolute top-44 right-16 w-12 h-12 opacity-50">
+            <img src="https://images.unsplash.com/photo-1519679688981-860e9186b279" 
+                 alt="Colored pencils arranged in artistic composition for detailed work" 
+                 class="w-full h-full object-cover rounded-full shadow-organic"
+                 onerror="this.src='https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=100&auto=format&fit=crop'; this.onerror=null;">
+        </div>
+        <div class="floating-tool absolute bottom-32 left-20 w-14 h-14 opacity-40">
+            <img src="https://images.unsplash.com/photo-1669465894017-d4661f69f057" 
+                 alt="Artist's palette with mixed colors showing creative process" 
+                 class="w-full h-full object-cover rounded-full shadow-organic"
+                 onerror="this.src='https://images.pixabay.com/photo/2017/09/25/13/12/colouring-pencils-2779452_960_720.jpg'; this.onerror=null;">
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+        <h1 class="font-display text-5xl md:text-6xl font-medium text-artistic-gradient mb-6 leading-tight">
+            Behind the Canvas
+        </h1>
+        <p class="font-accent text-xl md:text-2xl text-text-secondary mb-8 italic">
+            "Every masterpiece begins with a single, intentional mark—discover the journey from inspiration to creation."
+        </p>
+        <p class="text-lg text-text-secondary max-w-3xl mx-auto leading-relaxed">
+            Step into my studio and witness the intimate dance between technique and emotion. This isn't just about how I create—it's about why each brushstroke carries meaning, how materials become messengers, and the quiet moments where art truly comes alive.
+        </p>
+    </div>
+</section>
+    
+    <!-- Process Overview -->
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-4">
+                    ~ the creative journey ~
+                </h2>
+                <p class="font-accent text-lg text-text-secondary italic max-w-2xl mx-auto">
+                    From the first spark of inspiration to the final contemplative moment
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1: Inspiration -->
+                <div class="process-step text-center">
+                    <div class="relative mb-6">
+                        <div class="w-20 h-20 bg-primary-200 rounded-full flex items-center justify-center mx-auto shadow-soft">
+                            <svg class="w-10 h-10 text-primary-700" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-accent-300 rounded-full flex items-center justify-center">
+                            <span class="text-xs font-medium text-text-primary">1</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-3">Inspiration Gathering</h3>
+                    <p class="text-text-secondary text-sm leading-relaxed">
+                        Quiet walks, emotional moments, and the gentle observation of light dancing across surfaces
+                    </p>
+                </div>
+                
+                <!-- Step 2: Sketching -->
+                <div class="process-step text-center">
+                    <div class="relative mb-6">
+                        <div class="w-20 h-20 bg-accent-200 rounded-full flex items-center justify-center mx-auto shadow-soft">
+                            <svg class="w-10 h-10 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                            </svg>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-accent-300 rounded-full flex items-center justify-center">
+                            <span class="text-xs font-medium text-text-primary">2</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-3">Initial Sketching</h3>
+                    <p class="text-text-secondary text-sm leading-relaxed">
+                        Translating emotional impressions into gentle lines, exploring composition and flow
+                    </p>
+                </div>
+                
+                <!-- Step 3: Color Studies -->
+                <div class="process-step text-center">
+                    <div class="relative mb-6">
+                        <div class="w-20 h-20 bg-surface-200 rounded-full flex items-center justify-center mx-auto shadow-soft">
+                            <svg class="w-10 h-10 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/>
+                            </svg>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-accent-300 rounded-full flex items-center justify-center">
+                            <span class="text-xs font-medium text-text-primary">3</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-3">Color Exploration</h3>
+                    <p class="text-text-secondary text-sm leading-relaxed">
+                        Mixing palettes that speak to the soul, finding harmonies that evoke specific emotions
+                    </p>
+                </div>
+                
+                <!-- Step 4: Final Creation -->
+                <div class="process-step text-center">
+                    <div class="relative mb-6">
+                        <div class="w-20 h-20 bg-success-300 rounded-full flex items-center justify-center mx-auto shadow-soft">
+                            <svg class="w-10 h-10 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-accent-300 rounded-full flex items-center justify-center">
+                            <span class="text-xs font-medium text-text-primary">4</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-3">Mindful Creation</h3>
+                    <p class="text-text-secondary text-sm leading-relaxed">
+                        The meditative process of bringing vision to life, layer by contemplative layer
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Progress Line -->
+            <div class="mt-12 max-w-4xl mx-auto">
+                <div class="progress-line">
+                    <div class="progress-fill" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Technique Tutorials -->
+    <section class="py-20 px-6 bg-gradient-to-br from-primary-50 to-surface-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-4">
+                    ~ technique revelations ~
+                </h2>
+                <p class="font-accent text-lg text-text-secondary italic max-w-2xl mx-auto">
+                    Step-by-step insights into the methods that bring emotions to canvas
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Technique 1: Layered Transparency -->
+                <div class="technique-card bg-surface rounded-2xl overflow-hidden shadow-soft">
+                    <div class="relative h-64">
+                        <div class="video-container relative w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1704815411755-7d8246c8ee9a" 
+                                 alt="Time-lapse demonstration of layered transparency watercolor technique showing gradual color building" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/1183992/pexels-photo-1183992.jpeg?auto=compress&cs=tinysrgb&w=800'; this.onerror=null;">
+                            <div class="video-overlay"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <button class="w-16 h-16 bg-surface/90 rounded-full flex items-center justify-center shadow-deep hover:scale-110 transition-all">
+                                    <svg class="w-8 h-8 text-text-primary ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-display text-2xl font-medium text-text-primary mb-4">Layered Transparency</h3>
+                        <p class="text-text-secondary mb-6 leading-relaxed">
+                            The gentle art of building depth through translucent layers, allowing each color to breathe and interact with those beneath.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-primary-200 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-xs font-medium text-primary-700">1</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Begin with the lightest wash, allowing paper texture to show through</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-primary-200 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-xs font-medium text-primary-700">2</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Wait for complete drying—patience creates the magic</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-primary-200 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-xs font-medium text-primary-700">3</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Add subsequent layers with intentional color relationships</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Technique 2: Emotional Color Mixing -->
+                <div class="technique-card bg-surface rounded-2xl overflow-hidden shadow-soft">
+                    <div class="relative h-64">
+                        <div class="video-container relative w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1609701218200-3f149209e701" 
+                                 alt="Close-up demonstration of color mixing technique showing emotional palette creation process" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=800&auto=format&fit=crop'; this.onerror=null;">
+                            <div class="video-overlay"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <button class="w-16 h-16 bg-surface/90 rounded-full flex items-center justify-center shadow-deep hover:scale-110 transition-all">
+                                    <svg class="w-8 h-8 text-text-primary ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-display text-2xl font-medium text-text-primary mb-4">Emotional Color Mixing</h3>
+                        <p class="text-text-secondary mb-6 leading-relaxed">
+                            Creating palettes that speak directly to the heart, where each hue carries emotional weight and meaning.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-accent-200 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-xs font-medium text-accent-500">1</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Connect with the emotion you wish to convey</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-accent-200 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-xs font-medium text-accent-500">2</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Choose base colors that resonate with that feeling</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-accent-200 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-xs font-medium text-accent-500">3</span>
+                                </div>
+                                <p class="text-sm text-text-secondary">Blend intuitively, letting emotion guide the mixture</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Before/After Progression -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-4">
+                    ~ artistic evolution ~
+                </h2>
+                <p class="font-accent text-lg text-text-secondary italic max-w-2xl mx-auto">
+                    Witness the transformation from initial concept to final contemplative piece
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Before/After Slider 1 -->
+                <div class="bg-surface rounded-2xl p-8 shadow-soft">
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-6">Serenity Study</h3>
+                    <div class="slider-container relative h-80 mb-6" data-slider="1">
+                        <img src="https://images.unsplash.com/photo-1716372667218-61ba1ab7769a" 
+                             alt="Initial sketch stage of serenity study showing basic composition and line work" 
+                             class="before-image"
+                             onerror="this.src='https://images.unsplash.com/photo-1729477670467-60f5943c11d5'; this.onerror=null;">
+                        <div class="absolute inset-0 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1729477670467-60f5943c11d5" 
+                                 alt="Final completed serenity study with full color and emotional depth" 
+                                 class="after-image"
+                                 style="clip-path: inset(0 50% 0 0);"
+                                 onerror="this.src='https://images.unsplash.com/photo-1603549657180-57d429ac79ec'; this.onerror=null;">
+                        </div>
+                        <div class="slider-handle" style="left: 50%;" data-handle="1"></div>
+                    </div>
+                    <div class="flex justify-between text-sm text-text-secondary">
+                        <span>Initial Sketch</span>
+                        <span>Final Artwork</span>
+                    </div>
+                </div>
+                
+                <!-- Before/After Slider 2 -->
+                <div class="bg-surface rounded-2xl p-8 shadow-soft">
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-6">Emotional Landscape</h3>
+                    <div class="slider-container relative h-80 mb-6" data-slider="2">
+                        <img src="https://images.unsplash.com/photo-1603549657180-57d429ac79ec" 
+                             alt="Early color study of emotional landscape with basic color blocking" 
+                             class="before-image"
+                             onerror="this.src='https://images.unsplash.com/photo-1633249422795-1f3e5fe0a843'; this.onerror=null;">
+                        <div class="absolute inset-0 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1633249422795-1f3e5fe0a843" 
+                                 alt="Refined emotional landscape with layered transparency and atmospheric effects" 
+                                 class="after-image"
+                                 style="clip-path: inset(0 50% 0 0);"
+                                 onerror="this.src='https://images.pexels.com/photos/1183992/pexels-photo-1183992.jpeg?auto=compress&cs=tinysrgb&w=600'; this.onerror=null;">
+                        </div>
+                        <div class="slider-handle" style="left: 50%;" data-handle="2"></div>
+                    </div>
+                    <div class="flex justify-between text-sm text-text-secondary">
+                        <span>Color Study</span>
+                        <span>Refined Piece</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Materials & Tools -->
+    <section class="py-20 px-6 bg-gradient-to-br from-surface-100 to-primary-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-4">
+                    ~ trusted companions ~
+                </h2>
+                <p class="font-accent text-lg text-text-secondary italic max-w-2xl mx-auto">
+                    The carefully chosen materials and tools that help translate vision into reality
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Paper Category -->
+                <div class="bg-surface rounded-2xl p-8 shadow-soft">
+                    <div class="w-16 h-16 bg-primary-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-primary-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-4 text-center">Paper Selection</h3>
+                    <div class="space-y-4">
+                        <div class="material-item flex items-center space-x-3 p-3 rounded-lg hover:bg-primary-50 transition-all">
+                            <div class="w-8 h-8 bg-primary-100 rounded-full flex-shrink-0"></div>
+                            <div>
+                                <p class="font-medium text-text-primary text-sm">Arches Cold Press 300gsm</p>
+                                <p class="text-xs text-text-secondary">For layered watercolor work</p>
+                            </div>
+                        </div>
+                        <div class="material-item flex items-center space-x-3 p-3 rounded-lg hover:bg-primary-50 transition-all">
+                            <div class="w-8 h-8 bg-accent-100 rounded-full flex-shrink-0"></div>
+                            <div>
+                                <p class="font-medium text-text-primary text-sm">Fabriano Artistico</p>
+                                <p class="text-xs text-text-secondary">For detailed studies</p>
+                            </div>
+                        </div>
+                        <div class="material-item flex items-center space-x-3 p-3 rounded-lg hover:bg-primary-50 transition-all">
+                            <div class="w-8 h-8 bg-surface-200 rounded-full flex-shrink-0"></div>
+                            <div>
+                                <p class="font-medium text-text-primary text-sm">Handmade Cotton Paper</p>
+                                <p class="text-xs text-text-secondary">For experimental pieces</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Brushes Category -->
+                <div class="bg-surface rounded-2xl p-8 shadow-soft">
+                    <div class="w-16 h-16 bg-accent-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-4 text-center">Brush Collection</h3>
+                    <div class="space-y-4">
+                        <div class="material-item flex items-center space-x-3 p-3 rounded-lg hover:bg-accent-50 transition-all">
+                            <div class="w-8 h-8 bg-accent-100 rounded-full flex-shrink-0"></div>
+                            <div>
+                                <p class="font-medium text-text-primary text-sm">Kolinsky Sable Round #12</p>
+                                <p class="text-xs text-text-secondary">For precise detail work</p>
+                            </div>
+                        </div>
+                        <div class="material-item flex items-center space-x-3 p-3 rounded-lg hover:bg-accent-50 transition-all">
+                            <div class="w-8 h-8 bg-primary-100 rounded-full flex-shrink-0"></div>
+                            <div>
+                                <p class="font-medium text-text-primary text-sm">Flat Wash Brush 2"</p>
+                                <p class="text-xs text-text-secondary">For large area coverage</p>
+                            </div>
+                        </div>
+                        <div class="material-item flex items-center space-x-3 p-3 rounded-lg hover:bg-accent-50 transition-all">
+                            <div class="w-8 h-8 bg-surface-200 rounded-full flex-shrink-0"></div>
+                            <div>
+                                <p class="font-medium text-text-primary text-sm">Natural Sponge</p>
+                                <p class="text-xs text-text-secondary">For texture creation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Colors Category -->
+                <div class="bg-surface rounded-2xl p-8 shadow-soft">
+                    <div class="w-16 h-16 bg-success-300 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-4 text-center">Color Palette</h3>
+                    <div class="space-y-4">
+                        <div class="material-item flex items-center space-x-3 p-3 rounded-lg hover:bg-success-50 transition-all">
+                            <div class="w-8 h-8 bg-blue-200 rounded-full flex-shrink-0"></div>
+                            <div>
+                                <p class="font-medium text-text-primary text-sm">Ultramarine Blue</p>
+                                <p class="text-xs text-text-secondary">For depth and emotion</p>
+                            </div>
+                        </div>
+                        <div class="material-item flex items-center space-x-3 p-3 rounded-lg hover:bg-success-50 transition-all">
+                            <div class="w-8 h-8 bg-yellow-200 rounded-full flex-shrink-0"></div>
+                            <div>
+                                <p class="font-medium text-text-primary text-sm">Raw Sienna</p>
+                                <p class="text-xs text-text-secondary">For warm earth tones</p>
+                            </div>
+                        </div>
+                        <div class="material-item flex items-center space-x-3 p-3 rounded-lg hover:bg-success-50 transition-all">
+                            <div class="w-8 h-8 bg-purple-200 rounded-full flex-shrink-0"></div>
+                            <div>
+                                <p class="font-medium text-text-primary text-sm">Quinacridone Violet</p>
+                                <p class="text-xs text-text-secondary">For gentle transitions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Studio Insights -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="mb-12">
+                <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-6">
+                    ~ studio reflections ~
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary-300 to-accent-300 mx-auto rounded-full mb-8"></div>
+            </div>
+            
+            <blockquote class="font-accent text-2xl text-text-secondary italic leading-relaxed mb-8">
+                "The studio is where vulnerability meets technique, where the quiet conversation between artist and medium reveals truths that words cannot capture. Each tool becomes an extension of intention, each color a voice in the emotional dialogue."
+            </blockquote>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
+                <div class="bg-surface rounded-2xl p-8 shadow-soft">
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-4">Morning Rituals</h3>
+                    <p class="text-text-secondary text-sm leading-relaxed">
+                        Each day begins with quiet observation—watching how light moves across the studio walls, feeling the weight of brushes in hand, connecting with the emotional landscape that will guide the day's work.
+                    </p>
+                </div>
+                
+                <div class="bg-surface rounded-2xl p-8 shadow-soft">
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-4">Creative Challenges</h3>
+                    <p class="text-text-secondary text-sm leading-relaxed">
+                        The most profound growth comes from embracing uncertainty—allowing colors to flow beyond intention, finding beauty in unexpected combinations, learning to trust the process over the outcome.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-surface">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-300 to-accent-300 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-xl font-medium text-artistic-gradient">Artisan Canvas</span>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="journal.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Journal</a>
+                    <a href="connect.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Connect</a>
+                    <a href="available_works.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Available Works</a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-muted text-center">
+                <p class="text-text-muted text-sm">
+                    © 2025 Artisan Canvas. All Rights Reserved. ~ Created with contemplative intention ~
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // No custom cursor functionality
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenuBtn.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            }
+        });
+        
+        // Process step animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 200);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.process-step').forEach(step => {
+            observer.observe(step);
+        });
+        
+        // Before/After slider functionality
+        function initSlider(sliderId) {
+            const container = document.querySelector(`[data-slider="${sliderId}"]`);
+            const handle = document.querySelector(`[data-handle="${sliderId}"]`);
+            const afterImage = container.querySelector('.after-image');
+            
+            let isDragging = false;
+            
+            handle.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                e.preventDefault();
+            });
+            
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                
+                const rect = container.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+                
+                handle.style.left = percentage + '%';
+                afterImage.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+            });
+            
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+            
+            // Touch support
+            handle.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                e.preventDefault();
+            });
+            
+            document.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                
+                const rect = container.getBoundingClientRect();
+                const x = e.touches[0].clientX - rect.left;
+                const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+                
+                handle.style.left = percentage + '%';
+                afterImage.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+            });
+            
+            document.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+        }
+        
+        // Initialize sliders
+        initSlider('1');
+        initSlider('2');
+        
+        // Technique card interactions
+        document.querySelectorAll('.technique-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Material item hover effects
+        document.querySelectorAll('.material-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+        
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Progress line animation
+        const progressFill = document.querySelector('.progress-fill');
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        progressFill.style.width = '100%';
+                    }, 500);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        progressObserver.observe(progressFill.parentElement);
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

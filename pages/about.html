@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist's Story - Artisan Canvas</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        /* Prevent horizontal scrolling */
+        body {
+            overflow-x: hidden;
+        }
+        
+        /* Enhanced Navigation Styling */
+        .nav-container {
+            background: rgba(254, 252, 249, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(184, 197, 214, 0.2);
+        }
+        
+        /* Mobile Menu Styles */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 24px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: #2D2A32;
+            border-radius: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(254, 252, 249, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(184, 197, 214, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 200px;
+            transform: translateY(-10px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mobile-menu-item {
+            display: block;
+            padding: 12px 0;
+            color: #6B6570;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(184, 197, 214, 0.2);
+            transition: color 0.3s ease;
+        }
+        
+        .mobile-menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .mobile-menu-item:hover,
+        .mobile-menu-item.active {
+            color: #2D2A32;
+        }
+        
+        /* Timeline animations */
+        .timeline-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Breathing pulse animation */
+        .breathing-pulse {
+            animation: breathing 6s ease-in-out infinite;
+        }
+        
+        @keyframes breathing {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.02);
+                opacity: 1;
+            }
+        }
+        
+        /* Hover interactions */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(45, 42, 50, 0.15);
+        }
+        
+        /* Navigation reveal */
+        .nav-hidden {
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.4s ease;
+        }
+        
+        .nav-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Gradient text effect */
+        .text-artistic-gradient {
+            background: linear-gradient(135deg, #8B7AA8, #B8C5D6, #D4C9E3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Studio tour video overlay */
+        .video-overlay {
+            background: rgba(45, 42, 50, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Parallax effect */
+        .parallax-element {
+            transform: translateZ(0);
+            will-change: transform;
+        }
+        
+        /* Interactive influence cards */
+        .influence-card {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+        }
+        
+        .influence-card:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+        
+        /* Responsive spacing adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding-top: 120px;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .hero-section {
+                padding-top: 100px;
+            }
+        }
+</style>
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fartisanca1436back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.12"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="bg-background text-text-primary overflow-x-hidden">
+    
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 nav-visible" id="navigation">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+        <div class="nav-container rounded-2xl shadow-soft">
+            <div class="flex items-center justify-between px-6 py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-300 to-accent-300 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-xl font-medium text-artistic-gradient">Artisan Canvas</span>
+                </div>
+                
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center nav-links" style="gap: 2rem;">
+                    <a href="homepage.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">entrance</a>
+                    <a href="gallery.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">gallery chambers</a>
+                    <a href="about.html" class="text-text-primary font-medium border-b-2 border-primary-300 whitespace-nowrap">artist's story</a>
+                    <a href="process.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">creative process</a>
+                    <a href="available_works.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">collector's corner</a>
+                    <a href="journal.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">artist's journal</a>
+                    <a href="connect.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">connection space</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden relative">
+                    <button class="hamburger p-2 rounded-lg hover:bg-primary-100 transition-contemplative" id="mobileMenuBtn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    
+                    <!-- Mobile Menu -->
+                    <div class="mobile-menu" id="mobileMenu">
+                        <a href="homepage.html" class="mobile-menu-item">~ entrance ~</a>
+                        <a href="gallery.html" class="mobile-menu-item">~ gallery chambers ~</a>
+                        <a href="about.html" class="mobile-menu-item active">~ artist's story ~</a>
+                        <a href="process.html" class="mobile-menu-item">~ creative process ~</a>
+                        <a href="available_works.html" class="mobile-menu-item">~ collector's corner ~</a>
+                        <a href="journal.html" class="mobile-menu-item">~ artist's journal ~</a>
+                        <a href="connect.html" class="mobile-menu-item">~ connection space ~</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    
+<!-- Hero Section -->
+<section class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 bg-gradient-to-br from-background via-primary-50 to-surface-100"></div>
+    
+    <!-- Floating Elements -->
+    <div class="absolute inset-0">
+        <div class="absolute top-32 left-10 w-20 h-20 bg-primary-200/30 rounded-full breathing-pulse"></div>
+        <div class="absolute bottom-40 right-16 w-16 h-16 bg-accent-200/40 rounded-full breathing-pulse" style="animation-delay: -2s;"></div>
+        <div class="absolute top-1/2 left-1/4 w-12 h-12 bg-surface-200/50 rounded-full breathing-pulse" style="animation-delay: -4s;"></div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="relative z-10 max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <!-- Artist Portrait -->
+            <div class="relative">
+                <div class="relative w-full max-w-md mx-auto">
+                    <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-deep hover-lift">
+                        <img src="https://images.unsplash.com/photo-1648747067020-73f77da74e8f" 
+                             alt="Portrait of the artist in their studio, surrounded by paintbrushes and canvases, with soft natural lighting highlighting their contemplative expression" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1734639430017-5756ea7fec63'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary-200/20 to-transparent"></div>
+                    </div>
+                    
+                    <!-- Studio Tour Video Button -->
+                    <button class="absolute bottom-4 right-4 bg-surface/90 backdrop-blur-sm rounded-full p-4 shadow-soft hover:shadow-deep transition-artwork" onclick="openStudioTour()">
+                        <svg class="w-6 h-6 text-accent-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Artist Introduction -->
+            <div class="space-y-8">
+                <div>
+                    <h1 class="font-display text-5xl md:text-6xl font-medium text-artistic-gradient leading-tight mb-6">
+                        The Artist's<br>Journey
+                    </h1>
+                    <p class="font-accent text-xl text-text-secondary italic mb-6">
+                        "Every brushstroke is a conversation between my soul and the canvas, a gentle dialogue that transforms quiet moments into eternal beauty."
+                    </p>
+                </div>
+                
+                <div class="space-y-6 text-lg text-text-secondary leading-relaxed">
+                    <p>
+                        Welcome to my creative sanctuary. I'm Elena Marchetti, and for over fifteen years, I've been exploring the delicate intersection where human emotion meets artistic expression. My work isn't just about creating beautiful images—it's about fostering genuine connections between souls.
+                    </p>
+                    <p>
+                        Born in the rolling hills of Tuscany and now based in a converted warehouse studio in Brooklyn, my artistic journey has been one of constant discovery. Each piece I create is an invitation for viewers to pause, breathe, and find themselves reflected in the gentle beauty of contemplative moments.
+                    </p>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-muted">
+                    <div class="text-center">
+                        <div class="text-2xl font-display font-medium text-primary-700">15+</div>
+                        <div class="text-sm text-text-muted">Years Creating</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-display font-medium text-accent-500">200+</div>
+                        <div class="text-sm text-text-muted">Artworks</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-display font-medium text-surface-200">12</div>
+                        <div class="text-sm text-text-muted">Exhibitions</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    
+    <!-- Creative Philosophy -->
+    <section class="py-20 px-6 bg-gradient-to-br from-primary-50 to-surface-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-8">
+                ~ creative philosophy ~
+            </h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-primary-300 to-accent-300 mx-auto rounded-full mb-12"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-surface/50 rounded-2xl p-8 hover-lift">
+                    <div class="w-16 h-16 bg-primary-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-primary-700" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-4">Emotional Resonance</h3>
+                    <p class="text-text-secondary">Art should touch the heart before engaging the mind. Every piece I create is designed to evoke genuine emotional responses, creating bridges between individual experiences and universal truths.</p>
+                </div>
+                
+                <div class="bg-surface/50 rounded-2xl p-8 hover-lift">
+                    <div class="w-16 h-16 bg-accent-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-accent-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-4">Gentle Beauty</h3>
+                    <p class="text-text-secondary">There's profound power in subtlety. My work celebrates the quiet moments, the gentle transitions, and the soft whispers of beauty that often go unnoticed in our fast-paced world.</p>
+                </div>
+                
+                <div class="bg-surface/50 rounded-2xl p-8 hover-lift">
+                    <div class="w-16 h-16 bg-surface-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zM4 18v-6h2v6h2v2H4c-1.1 0-2-.9-2-2zm14-8c-1.28 0-2.56.93-2.9 2.1-.48 1.65-.59 2.19-.59 3.9 0 1.71.11 2.25.59 3.9.34 1.17 1.62 2.1 2.9 2.1s2.56-.93 2.9-2.1c.48-1.65.59-2.19.59-3.9 0-1.71-.11-2.25-.59-3.9C20.56 10.93 19.28 10 18 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-medium text-text-primary mb-4">Human Connection</h3>
+                    <p class="text-text-secondary">Art is most powerful when it creates personal connections. Through my work, I strive to build bridges between souls, fostering understanding and empathy in an increasingly disconnected world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Artistic Evolution Timeline -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-4">
+                    ~ artistic evolution ~
+                </h2>
+                <p class="font-accent text-lg text-text-secondary italic max-w-2xl mx-auto">
+                    A journey through the pivotal moments that shaped my creative vision
+                </p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-primary-300 to-accent-300 rounded-full"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-16">
+                    <!-- 2009 - Beginning -->
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-surface rounded-2xl p-6 shadow-soft hover-lift">
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-2">The Awakening</h3>
+                                <p class="text-sm text-accent-500 mb-3">2009 - Florence, Italy</p>
+                                <p class="text-text-secondary">First encounter with Renaissance masters at the Uffizi Gallery. The way light danced across Botticelli's Venus changed everything—I knew I had to capture that same ethereal quality in my own work.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary-300 rounded-full border-4 border-background"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="w-32 h-24 rounded-lg overflow-hidden shadow-soft">
+                                <img src="https://images.unsplash.com/photo-1718138981541-c36516deb93c" 
+                                     alt="Early sketch from Florence showing first attempts at capturing ethereal light qualities" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://images.unsplash.com/photo-1724650554082-df996745b44b'; this.onerror=null;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2013 - First Exhibition -->
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8">
+                            <div class="w-32 h-24 rounded-lg overflow-hidden shadow-soft ml-auto">
+                                <img src="https://images.unsplash.com/photo-1721875424739-30ba2ec297ce" 
+                                     alt="Gallery opening night with visitors viewing contemplative landscape paintings" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://images.unsplash.com/photo-1573107431483-041924947c02'; this.onerror=null;">
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-accent-300 rounded-full border-4 border-background"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-surface rounded-2xl p-6 shadow-soft hover-lift">
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-2">First Solo Exhibition</h3>
+                                <p class="text-sm text-accent-500 mb-3">2013 - SoHo Gallery, New York</p>
+                                <p class="text-text-secondary">"Whispered Landscapes" - My debut solo show featuring 18 contemplative pieces. The overwhelming response from visitors who found personal meaning in the work confirmed my artistic direction.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2017 - Technique Evolution -->
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-surface rounded-2xl p-6 shadow-soft hover-lift">
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-2">Technical Breakthrough</h3>
+                                <p class="text-sm text-accent-500 mb-3">2017 - Brooklyn Studio</p>
+                                <p class="text-text-secondary">Developed my signature layering technique combining traditional oils with digital elements. This hybrid approach allowed me to achieve the emotional depth I'd been seeking while embracing modern possibilities.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-surface-200 rounded-full border-4 border-background"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="w-32 h-24 rounded-lg overflow-hidden shadow-soft">
+                                <img src="https://images.unsplash.com/photo-1573107431483-041924947c02" 
+                                     alt="Close-up of canvas showing the unique layering technique with oils and digital elements" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://images.pixabay.com/photo/2016/11/29/05/45/astronomy-1867616_960_720.jpg'; this.onerror=null;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2021 - Recognition -->
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8">
+                            <div class="w-32 h-24 rounded-lg overflow-hidden shadow-soft ml-auto">
+                                <img src="https://images.unsplash.com/photo-1724650554082-df996745b44b" 
+                                     alt="Award ceremony with the artist receiving recognition for emotional resonance in contemporary art" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://images.unsplash.com/photo-1599601821513-00e3f9fa1e6a'; this.onerror=null;">
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary-500 rounded-full border-4 border-background"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-surface rounded-2xl p-6 shadow-soft hover-lift">
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-2">International Recognition</h3>
+                                <p class="text-sm text-accent-500 mb-3">2021 - Venice Biennale</p>
+                                <p class="text-text-secondary">Selected for the Venice Biennale with "Emotional Abstracts" series. The international recognition validated my belief that gentle beauty could compete with more aggressive contemporary trends.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2025 - Present -->
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-surface rounded-2xl p-6 shadow-soft hover-lift">
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-2">Digital Renaissance</h3>
+                                <p class="text-sm text-accent-500 mb-3">2025 - Present</p>
+                                <p class="text-text-secondary">Launching this immersive digital portfolio to create deeper connections with art lovers worldwide. Combining 3D technology with emotional storytelling to make art more accessible and personally meaningful.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-accent-500 rounded-full border-4 border-background animate-pulse"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="w-32 h-24 rounded-lg overflow-hidden shadow-soft">
+                                <img src="https://images.unsplash.com/photo-1624717369095-ebacc7d68a40" 
+                                     alt="Modern studio setup with digital tools and traditional easels showing the fusion of old and new techniques" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=400&auto=format&fit=crop'; this.onerror=null;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Creative Influences -->
+    <section class="py-20 px-6 bg-gradient-to-br from-surface-100 to-primary-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-4">
+                    ~ creative influences ~
+                </h2>
+                <p class="font-accent text-lg text-text-secondary italic max-w-2xl mx-auto">
+                    The artists, moments, and experiences that continue to shape my vision
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Influence 1 -->
+                <div class="influence-card bg-surface/60 rounded-2xl p-6 text-center hover-lift">
+                    <div class="w-20 h-20 rounded-full overflow-hidden mx-auto mb-4 shadow-soft">
+                        <img src="https://images.unsplash.com/photo-1650519780587-160648808b39" 
+                             alt="Portrait of Claude Monet, the impressionist master who influenced the artist's approach to light and color" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=200&auto=format&fit=crop'; this.onerror=null;">
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-text-primary mb-2">Claude Monet</h3>
+                    <p class="text-sm text-text-secondary">Master of capturing fleeting light and atmospheric conditions</p>
+                </div>
+                
+                <!-- Influence 2 -->
+                <div class="influence-card bg-surface/60 rounded-2xl p-6 text-center hover-lift">
+                    <div class="w-20 h-20 rounded-full overflow-hidden mx-auto mb-4 shadow-soft">
+                        <img src="https://images.unsplash.com/photo-1630246570194-68393f0e540e" 
+                             alt="Serene Tuscan landscape that represents the natural beauty that deeply influences the artist's work" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1664663760009-e676787086eb'; this.onerror=null;">
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-text-primary mb-2">Tuscan Landscapes</h3>
+                    <p class="text-sm text-text-secondary">The rolling hills and golden light of my childhood home</p>
+                </div>
+                
+                <!-- Influence 3 -->
+                <div class="influence-card bg-surface/60 rounded-2xl p-6 text-center hover-lift">
+                    <div class="w-20 h-20 rounded-full overflow-hidden mx-auto mb-4 shadow-soft">
+                        <img src="https://images.unsplash.com/photo-1664663760009-e676787086eb" 
+                             alt="Abstract representation of musical notes and flowing melodies that inspire the artist's rhythmic compositions" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1718274301202-e72ae3646a33'; this.onerror=null;">
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-text-primary mb-2">Classical Music</h3>
+                    <p class="text-sm text-text-secondary">The emotional rhythms of Debussy and Chopin</p>
+                </div>
+                
+                <!-- Influence 4 -->
+                <div class="influence-card bg-surface/60 rounded-2xl p-6 text-center hover-lift">
+                    <div class="w-20 h-20 rounded-full overflow-hidden mx-auto mb-4 shadow-soft">
+                        <img src="https://images.unsplash.com/photo-1718274301202-e72ae3646a33" 
+                             alt="Zen garden with carefully arranged stones representing the mindfulness practices that influence the artist's contemplative approach" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.pixabay.com/photo/2016/11/29/05/45/astronomy-1867616_960_720.jpg'; this.onerror=null;">
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-text-primary mb-2">Zen Philosophy</h3>
+                    <p class="text-sm text-text-secondary">Finding profound beauty in simplicity and mindful presence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Studio Life -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-4">
+                    ~ studio sanctuary ~
+                </h2>
+                <p class="font-accent text-lg text-text-secondary italic max-w-2xl mx-auto">
+                    A glimpse into the sacred space where creativity flows
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Studio Images -->
+                <div class="space-y-6">
+                    <div class="relative rounded-2xl overflow-hidden shadow-deep hover-lift">
+                        <img src="https://images.unsplash.com/photo-1734639430017-5756ea7fec63" 
+                             alt="Wide view of the artist's Brooklyn studio showing easels, canvases, and natural light streaming through large windows" 
+                             class="w-full h-64 object-cover"
+                             onerror="this.src='https://images.pexels.com/photos/1183992/pexels-photo-1183992.jpeg?auto=compress&cs=tinysrgb&w=800'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary-200/20 to-transparent"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="rounded-xl overflow-hidden shadow-soft hover-lift">
+                            <img src="https://images.unsplash.com/photo-1669465894017-d4661f69f057" 
+                                 alt="Close-up of artist's palette with carefully mixed colors showing the thoughtful color selection process" 
+                                 class="w-full h-32 object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=400&auto=format&fit=crop'; this.onerror=null;">
+                        </div>
+                        <div class="rounded-xl overflow-hidden shadow-soft hover-lift">
+                            <img src="https://images.unsplash.com/photo-1599601821513-00e3f9fa1e6a" 
+                                 alt="Collection of well-used paintbrushes arranged in ceramic containers, showing the tools of artistic creation" 
+                                 class="w-full h-32 object-cover"
+                                 onerror="this.src='https://images.pixabay.com/photo/2016/11/29/05/45/astronomy-1867616_960_720.jpg'; this.onerror=null;">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Studio Description -->
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-display text-2xl font-medium text-text-primary mb-4">My Creative Haven</h3>
+                        <p class="text-text-secondary leading-relaxed mb-6">
+                            Nestled in a converted warehouse in Brooklyn, my studio is more than a workspace—it's a sanctuary where time slows down and creativity flows freely. The north-facing windows flood the space with consistent, gentle light that changes subtly throughout the day, influencing the mood and tone of each piece.
+                        </p>
+                        <p class="text-text-secondary leading-relaxed">
+                            Every corner tells a story: vintage easels inherited from my mentor, carefully organized pigments that catch the morning light, and walls lined with works in various stages of completion. The space breathes with the rhythm of creation, where classical music mingles with the scent of linseed oil and the whisper of brush against canvas.
+                        </p>
+                    </div>
+                    
+                    <!-- Studio Features -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-primary-200 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-primary-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm text-text-secondary">Natural North Light</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-accent-200 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-accent-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm text-text-secondary">Vintage Easels</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-surface-200 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm text-text-secondary">Digital Integration</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-primary-300 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-primary-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm text-text-secondary">Meditation Corner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Call to Action -->
+    <section class="py-20 px-6 bg-gradient-to-br from-primary-50 to-surface-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-6">
+                ~ continue the journey ~
+            </h2>
+            <p class="font-accent text-xl text-text-secondary italic mb-8 max-w-2xl mx-auto">
+                "Every great conversation begins with a single shared moment of understanding."
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <a href="gallery.html" class="group bg-primary hover:bg-primary-300 text-text-primary font-medium px-8 py-4 rounded-xl transition-artwork shadow-soft hover:shadow-deep">
+                    <span class="flex items-center space-x-3">
+                        <span>Explore My Gallery</span>
+                        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </span>
+                </a>
+                <a href="process.html" class="group bg-surface hover:bg-surface-100 text-text-primary font-medium px-8 py-4 rounded-xl border border-muted transition-artwork shadow-soft hover:shadow-deep">
+                    <span class="flex items-center space-x-3">
+                        <span>Discover My Process</span>
+                        <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-surface">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-300 to-accent-300 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-xl font-medium text-artistic-gradient">Artisan Canvas</span>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="journal.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Journal</a>
+                    <a href="connect.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Connect</a>
+                    <a href="available_works.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Available Works</a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-muted text-center">
+                <p class="text-text-muted text-sm">
+                    © 2025 Artisan Canvas. All Rights Reserved. ~ Created with contemplative intention ~
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Studio Tour Video Modal -->
+    <div id="studioTourModal" class="fixed inset-0 z-50 hidden items-center justify-center video-overlay">
+        <div class="relative max-w-4xl mx-auto p-6">
+            <div class="bg-surface rounded-2xl overflow-hidden shadow-deep">
+                <div class="relative aspect-video">
+                    <div class="w-full h-full bg-gradient-to-br from-primary-100 to-accent-100 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-primary-300 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-primary-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-2xl font-medium text-text-primary mb-2">Studio Tour</h3>
+                            <p class="text-text-secondary">An intimate journey through my creative sanctuary</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-display text-lg font-medium text-text-primary">Behind the Canvas</h4>
+                            <p class="text-sm text-text-secondary">A 10-minute immersive experience</p>
+                        </div>
+                        <button onclick="closeStudioTour()" class="bg-primary hover:bg-primary-300 text-text-primary px-6 py-2 rounded-lg transition-contemplative">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('active');
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', function(event) {
+                    if (!mobileMenuBtn.contains(event.target) && !mobileMenu.contains(event.target)) {
+                        mobileMenu.classList.remove('active');
+                    }
+                });
+            }
+        });
+
+        // No custom cursor functionality
+        
+        // Timeline animation on scroll
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const timelineObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        timelineItems.forEach(item => {
+            timelineObserver.observe(item);
+        });
+        
+        // Studio tour modal functions
+        function openStudioTour() {
+            const modal = document.getElementById('studioTourModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeStudioTour() {
+            const modal = document.getElementById('studioTourModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal on outside click
+        document.getElementById('studioTourModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeStudioTour();
+            }
+        });
+        
+        // Influence card interactions
+        document.querySelectorAll('.influence-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'scale(1.05) rotate(2deg)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+        
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Parallax effect for floating elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax-element');
+            
+            parallaxElements.forEach(element => {
+                const speed = element.dataset.speed || 0.5;
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+        
+        // Intersection Observer for general animations
+        const generalObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.hover-lift').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            generalObserver.observe(el);
+        });
+</script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

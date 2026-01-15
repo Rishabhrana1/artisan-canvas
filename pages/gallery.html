@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Chambers - Artisan Canvas</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+/* Prevent horizontal scrolling */
+body {
+    overflow-x: hidden;
+}
+
+/* Enhanced Navigation Styles - CONSISTENT ACROSS ALL PAGES */
+.nav-container {
+    background: rgba(254, 252, 249, 0.85) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(184, 197, 214, 0.2);
+    box-shadow: 0 8px 32px rgba(45, 42, 50, 0.08);
+}
+
+/* Navigation positioning and z-index */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+/* Gradient text effect */
+.text-artistic-gradient {
+    background: linear-gradient(135deg, #8B7AA8, #B8C5D6, #D4C9E3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Navigation reveal */
+.nav-hidden {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.4s ease;
+}
+
+.nav-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Desktop Navigation Links Spacing - CONSISTENT */
+.nav-links {
+    gap: 2rem !important;
+}
+
+.nav-links a {
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: #2D2A32;
+}
+
+/* Active page underline indicator - CONSISTENT WIDTH AND OFFSET */
+.nav-links a.active {
+    color: #2D2A32;
+    font-weight: 500;
+    border-bottom: 2px solid rgba(139, 122, 168, 0.8);
+    padding-bottom: 2px;
+}
+
+/* Mobile Menu Styles - CONSISTENT */
+.hamburger {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hamburger span:nth-child(1) {
+    top: 6px;
+}
+
+.hamburger span:nth-child(2) {
+    top: 11px;
+}
+
+.hamburger span:nth-child(3) {
+    top: 16px;
+}
+
+.hamburger.active span:nth-child(1) {
+    top: 11px;
+    transform: rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    top: 11px;
+    transform: rotate(-45deg);
+}
+
+.mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(254, 252, 249, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(184, 197, 214, 0.2);
+    border-radius: 0 0 1.5rem 1.5rem;
+    border-top: none;
+    box-shadow: 0 8px 32px rgba(45, 42, 50, 0.12);
+    transform: translateY(-10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 50;
+}
+
+.mobile-menu.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu-links {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.mobile-menu-link {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s ease;
+    color: #6B6B84;
+    font-size: 0.95rem;
+}
+
+.mobile-menu-link:hover,
+.mobile-menu-link.active {
+    background: rgba(184, 197, 214, 0.15);
+    color: #2D2A32;
+    transform: translateX(4px);
+}
+
+/* Responsive Navigation Adjustments - CONSISTENT */
+@media (max-width: 1024px) {
+    .nav-links {
+        gap: 1rem !important;
+    }
+    
+    .nav-links a {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .nav-links {
+        gap: 0.75rem !important;
+    }
+    
+    .nav-links a {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-padding {
+        padding: 0.75rem 1rem !important;
+    }
+    
+    .logo-text {
+        font-size: 1.125rem !important;
+    }
+}
+
+/* Content padding to prevent navbar overlap - CONSISTENT */
+.gallery-header {
+    padding-top: 120px; /* Mobile */
+}
+
+@media (min-width: 769px) {
+    .gallery-header {
+        padding-top: 100px; /* Desktop */
+    }
+}
+
+/* Prevent horizontal scroll */
+body {
+    overflow-x: hidden;
+}
+
+/* Category Button Styles - Horizontal Layout */
+.category-buttons-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.category-buttons-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+.category-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Responsive adjustments for horizontal layout */
+@media (max-width: 640px) {
+    .category-buttons-wrapper {
+        gap: 0.75rem;
+        justify-content: flex-start;
+    }
+    
+    .category-btn {
+        padding: 0.6875rem 1.125rem;
+        font-size: 0.8125rem;
+        flex: 1 1 auto;
+        min-width: max-content;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .category-buttons-wrapper {
+        gap: 0.875rem;
+    }
+    
+    .category-btn {
+        padding: 0.71875rem 1.25rem;
+        font-size: 0.84375rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .category-buttons-wrapper {
+        gap: 1rem;
+    }
+    
+    .category-btn {
+        padding: 0.75rem 1.375rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* Filter controls responsive design */
+.filter-controls-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .filter-controls-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .filter-controls-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Reset button responsive design */
+.reset-button-container {
+    display: flex;
+    align-items: end;
+    width: 100%;
+}
+
+.reset-btn {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+    .reset-btn {
+        padding: 0.875rem 1rem;
+        font-size: 0.8125rem;
+    }
+}
+
+/* Load More button responsive design */
+.load-more-btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: max-content;
+}
+
+@media (max-width: 640px) {
+    .load-more-btn {
+        padding: 0.875rem 1.5rem;
+        font-size: 0.875rem;
+        gap: 0.5rem;
+        width: 100%;
+        max-width: 20rem;
+        justify-content: center;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .load-more-btn {
+        padding: 0.9375rem 1.75rem;
+        font-size: 0.9375rem;
+    }
+}
+
+/* Modal buttons responsive design */
+.modal-action-buttons {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+}
+
+.modal-action-btn {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .modal-action-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .modal-action-btn {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        font-size: 0.8125rem;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .modal-action-btn {
+        font-size: 0.8125rem;
+        padding: 0.6875rem 1.25rem;
+    }
+}
+
+/* Wishlist and share button responsive design */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+@media (max-width: 640px) {
+    .action-btn {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+    
+    .action-btn svg {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+}
+
+/* Modal responsive adjustments */
+@media (max-width: 640px) {
+    .modal-content {
+        margin: 1rem;
+        max-height: calc(100vh - 2rem);
+    }
+    
+    .modal-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .modal-padding {
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+    .modal-content {
+        margin: 2rem;
+        max-height: calc(100vh - 4rem);
+    }
+    
+    .modal-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .modal-padding {
+        padding: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .modal-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+    
+    .modal-padding {
+        padding: 2rem;
+    }
+}
+
+/* 3D artwork hover effects */
+.artwork-3d {
+    transform-style: preserve-3d;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.artwork-3d:hover {
+    transform: translateZ(20px) rotateY(5deg) rotateX(2deg);
+    box-shadow: 0 20px 60px rgba(45, 42, 50, 0.2);
+}
+
+/* Floating animation for gallery items */
+.floating-gallery {
+    animation: gentle-gallery-float 8s ease-in-out infinite;
+}
+
+.floating-gallery:nth-child(2n) {
+    animation-delay: -2s;
+}
+
+.floating-gallery:nth-child(3n) {
+    animation-delay: -4s;
+}
+
+@keyframes gentle-gallery-float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    33% {
+        transform: translateY(-8px);
+    }
+    66% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Filter animation */
+.filter-slide {
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: all 0.4s ease-out;
+}
+
+.filter-slide.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Masonry grid effect */
+.masonry-grid {
+    column-count: 3;
+    column-gap: 2rem;
+    column-fill: balance;
+}
+
+@media (max-width: 1024px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 640px) {
+    .masonry-grid {
+        column-count: 1;
+    }
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 2rem;
+}
+
+/* Search glow effect */
+.search-glow:focus {
+    box-shadow: 0 0 0 3px rgba(184, 197, 214, 0.3);
+}
+
+/* Wishlist heart animation */
+.wishlist-heart {
+    transition: all 0.3s ease;
+}
+
+.wishlist-heart.active {
+    color: #D4A5A5;
+    transform: scale(1.2);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+    backdrop-filter: blur(8px);
+    background: rgba(254, 252, 249, 0.8);
+}
+
+/* Lazy loading placeholder */
+.lazy-placeholder {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading-shimmer 2s infinite;
+}
+
+@keyframes loading-shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+</style>
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fartisanca1436back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.12"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="bg-background text-text-primary overflow-x-hidden">
+    
+<!-- Navigation - CONSISTENT POSITIONING AND STYLING -->
+<nav class="fixed top-0 left-0 right-0 z-50 nav-visible" id="navigation">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+        <div class="nav-container rounded-2xl shadow-soft">
+            <div class="flex items-center justify-between px-6 py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-300 to-accent-300 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-xl font-medium text-artistic-gradient">Artisan Canvas</span>
+                </div>
+                
+                <!-- Desktop Navigation Links - CONSISTENT SPACING AND ALIGNMENT -->
+                <div class="hidden md:flex items-center nav-links">
+                    <a href="homepage.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">entrance</a>
+                    <a href="gallery.html" class="text-text-primary font-medium border-b-2 border-primary-300 whitespace-nowrap active">gallery chambers</a>
+                    <a href="about.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">artist's story</a>
+                    <a href="process.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">creative process</a>
+                    <a href="available_works.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">collector's corner</a>
+                    <a href="journal.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">artist's journal</a>
+                    <a href="connect.html" class="text-text-secondary hover:text-text-primary transition-contemplative whitespace-nowrap">connection space</a>
+                </div>
+                
+                <!-- Mobile Menu Button - CONSISTENT -->
+                <div class="md:hidden relative">
+                    <button class="hamburger p-2 rounded-lg hover:bg-primary-100 transition-contemplative" id="mobileMenuBtn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    
+                    <!-- Mobile Menu - CONSISTENT -->
+                    <div class="mobile-menu" id="mobileMenu">
+                        <div class="mobile-menu-links">
+                            <a href="homepage.html" class="mobile-menu-link">~ entrance ~</a>
+                            <a href="gallery.html" class="mobile-menu-link active">~ gallery chambers ~</a>
+                            <a href="about.html" class="mobile-menu-link">~ artist's story ~</a>
+                            <a href="process.html" class="mobile-menu-link">~ creative process ~</a>
+                            <a href="available_works.html" class="mobile-menu-link">~ collector's corner ~</a>
+                            <a href="journal.html" class="mobile-menu-link">~ artist's journal ~</a>
+                            <a href="connect.html" class="mobile-menu-link">~ connection space ~</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    
+    <!-- Gallery Header - PROPER PADDING TO PREVENT NAVBAR OVERLAP -->
+    <section class="gallery-header pb-16 px-6 bg-gradient-to-br from-background via-primary-50 to-surface-100">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="font-display text-5xl md:text-6xl font-medium text-artistic-gradient mb-6">
+                ~ gallery chambers ~
+            </h1>
+            <p class="font-accent text-xl text-text-secondary italic max-w-3xl mx-auto mb-8">
+                "Each piece holds a conversation between soul and canvas, waiting to whisper its story to those who pause to listen."
+            </p>
+            <div class="w-32 h-1 bg-gradient-to-r from-primary-300 to-accent-300 mx-auto rounded-full"></div>
+        </div>
+    </section>
+    
+    <!-- Search and Filter Controls -->
+    <section class="py-12 px-6 bg-surface/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-surface rounded-2xl shadow-soft p-4 md:p-6 lg:p-8">
+                <!-- Search Bar -->
+                <div class="mb-6 md:mb-8">
+                    <div class="relative max-w-2xl mx-auto">
+                        <input type="text" 
+                               id="emotionSearch"
+                               placeholder="Search by emotion... (peaceful, energetic, contemplative)"
+                               class="w-full px-4 md:px-6 py-3 md:py-4 bg-background rounded-xl border border-muted focus:outline-none search-glow transition-contemplative text-text-primary text-sm md:text-base">
+                        <div class="absolute right-3 md:right-4 top-1/2 transform -translate-y-1/2">
+                            <svg class="w-5 h-5 md:w-6 md:h-6 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filter Controls -->
+                <div class="filter-controls-grid">
+                    <!-- Medium Filter -->
+                    <div class="filter-slide">
+                        <label class="block text-sm font-medium text-text-secondary mb-2">~ medium ~</label>
+                        <select class="w-full px-3 md:px-4 py-2.5 md:py-3 bg-background rounded-lg border border-muted focus:outline-none transition-contemplative text-sm md:text-base">
+                            <option value="">All Mediums</option>
+                            <option value="oil">Oil Painting</option>
+                            <option value="watercolor">Watercolor</option>
+                            <option value="acrylic">Acrylic</option>
+                            <option value="mixed">Mixed Media</option>
+                            <option value="digital">Digital Art</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Size Filter -->
+                    <div class="filter-slide">
+                        <label class="block text-sm font-medium text-text-secondary mb-2">~ size ~</label>
+                        <select class="w-full px-3 md:px-4 py-2.5 md:py-3 bg-background rounded-lg border border-muted focus:outline-none transition-contemplative text-sm md:text-base">
+                            <option value="">All Sizes</option>
+                            <option value="small">Small (< 16")</option>
+                            <option value="medium">Medium (16" - 24")</option>
+                            <option value="large">Large (24" - 36")</option>
+                            <option value="xl">Extra Large (> 36")</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Availability Filter -->
+                    <div class="filter-slide">
+                        <label class="block text-sm font-medium text-text-secondary mb-2">~ availability ~</label>
+                        <select class="w-full px-3 md:px-4 py-2.5 md:py-3 bg-background rounded-lg border border-muted focus:outline-none transition-contemplative text-sm md:text-base">
+                            <option value="">All Works</option>
+                            <option value="available">Available</option>
+                            <option value="sold">Sold</option>
+                            <option value="commission">Commission Only</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Reset Button -->
+                    <div class="filter-slide reset-button-container">
+                        <button class="reset-btn bg-accent hover:bg-accent-400 text-text-primary font-medium transition-contemplative">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Grid -->
+    <section class="py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <!-- Collection Categories - Refined Horizontal Layout -->
+            <div class="mb-12">
+                <div class="category-buttons-container">
+                    <div class="category-buttons-wrapper">
+                        <button class="category-btn active bg-primary text-text-primary font-medium transition-contemplative" data-category="all">
+                            ~ all works ~
+                        </button>
+                        <button class="category-btn bg-surface hover:bg-primary-100 text-text-secondary font-medium transition-contemplative" data-category="landscapes">
+                            ~ contemplative landscapes ~
+                        </button>
+                        <button class="category-btn bg-surface hover:bg-primary-100 text-text-secondary font-medium transition-contemplative" data-category="abstracts">
+                            ~ emotional abstracts ~
+                        </button>
+                        <button class="category-btn bg-surface hover:bg-primary-100 text-text-secondary font-medium transition-contemplative" data-category="portraits">
+                            ~ intimate portraits ~
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Masonry Gallery Grid -->
+            <div class="masonry-grid" id="galleryGrid">
+                <!-- Artwork Item 1 -->
+                <div class="masonry-item floating-gallery artwork-item" data-category="landscapes" data-emotion="peaceful">
+                    <div class="bg-surface rounded-2xl overflow-hidden shadow-soft artwork-3d cursor-pointer">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1533988378380-651f180d0f72"
+                                 alt="Serene mountain landscape at dawn with soft pastel colors reflecting tranquility and inner peace"
+                                 class="w-full h-auto object-cover lazy-load"
+                                 loading="lazy"
+                                 onerror="this.src='https://images.unsplash.com/photo-1544856911-df12457204f5'; this.onerror=null;">
+                            <div class="absolute top-4 right-4 action-buttons">
+                                <button class="wishlist-heart action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </button>
+                                <button class="share-btn action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <span class="bg-success/80 backdrop-blur-sm text-text-primary text-xs px-3 py-1 rounded-full font-medium">Available</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-medium text-text-primary mb-2">Morning Whispers</h3>
+                            <p class="text-text-secondary text-sm mb-3">Oil on canvas • 24" × 18"</p>
+                            <p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                                "Captured during a solitary dawn hike, this piece embodies the quiet conversation between earth and sky in those precious moments before the world awakens."
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-accent-500 bg-accent-100 px-2 py-1 rounded-full">peaceful</span>
+                                    <span class="text-xs text-primary-500 bg-primary-100 px-2 py-1 rounded-full">contemplative</span>
+                                </div>
+                                <span class="font-medium text-text-primary">$2,400</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Artwork Item 2 -->
+                <div class="masonry-item floating-gallery artwork-item" data-category="abstracts" data-emotion="energetic">
+                    <div class="bg-surface rounded-2xl overflow-hidden shadow-soft artwork-3d cursor-pointer">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1658848055126-a5b334a0ca50"
+                                 alt="Dynamic abstract composition with vibrant colors and flowing forms expressing creative energy and passion"
+                                 class="w-full h-auto object-cover lazy-load"
+                                 loading="lazy"
+                                 onerror="this.src='https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=600&auto=format&fit=crop'; this.onerror=null;">
+                            <div class="absolute top-4 right-4 action-buttons">
+                                <button class="wishlist-heart action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </button>
+                                <button class="share-btn action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <span class="bg-warning/80 backdrop-blur-sm text-text-primary text-xs px-3 py-1 rounded-full font-medium">Commission</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-medium text-text-primary mb-2">Creative Storm</h3>
+                            <p class="text-text-secondary text-sm mb-3">Acrylic & Mixed Media • 30" × 24"</p>
+                            <p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                                "Born from a night of creative breakthrough, this piece channels the raw energy of artistic inspiration into flowing forms and vibrant color relationships."
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-accent-500 bg-accent-100 px-2 py-1 rounded-full">energetic</span>
+                                    <span class="text-xs text-warning-200 bg-warning-50 px-2 py-1 rounded-full">passionate</span>
+                                </div>
+                                <span class="font-medium text-text-primary">$3,200</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Artwork Item 3 -->
+                <div class="masonry-item floating-gallery artwork-item" data-category="portraits" data-emotion="contemplative">
+                    <div class="bg-surface rounded-2xl overflow-hidden shadow-soft artwork-3d cursor-pointer">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1544856911-df12457204f5"
+                                 alt="Intimate portrait study capturing the depth of human emotion and vulnerability through soft lighting and expressive brushwork"
+                                 class="w-full h-auto object-cover lazy-load"
+                                 loading="lazy"
+                                 onerror="this.src='https://images.unsplash.com/photo-1594172104199-689a78604f62'; this.onerror=null;">
+                            <div class="absolute top-4 right-4 action-buttons">
+                                <button class="wishlist-heart active action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </button>
+                                <button class="share-btn action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <span class="bg-error/80 backdrop-blur-sm text-text-primary text-xs px-3 py-1 rounded-full font-medium">Sold</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-medium text-text-primary mb-2">Silent Conversations</h3>
+                            <p class="text-text-secondary text-sm mb-3">Oil on canvas • 20" × 16"</p>
+                            <p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                                "A study in human vulnerability, this portrait explores the unspoken dialogues that happen in moments of quiet introspection and emotional honesty."
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-primary-500 bg-primary-100 px-2 py-1 rounded-full">contemplative</span>
+                                    <span class="text-xs text-accent-500 bg-accent-100 px-2 py-1 rounded-full">intimate</span>
+                                </div>
+                                <span class="font-medium text-text-muted line-through">$1,800</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Artwork Item 4 -->
+                <div class="masonry-item floating-gallery artwork-item" data-category="landscapes" data-emotion="peaceful">
+                    <div class="bg-surface rounded-2xl overflow-hidden shadow-soft artwork-3d cursor-pointer">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1668521081750-be452a1ac4e4"
+                                 alt="Misty forest scene with ethereal lighting filtering through ancient trees, evoking mystery and natural wonder"
+                                 class="w-full h-auto object-cover lazy-load"
+                                 loading="lazy"
+                                 onerror="this.src='https://images.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_960_720.jpg'; this.onerror=null;">
+                            <div class="absolute top-4 right-4 action-buttons">
+                                <button class="wishlist-heart action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </button>
+                                <button class="share-btn action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <span class="bg-success/80 backdrop-blur-sm text-text-primary text-xs px-3 py-1 rounded-full font-medium">Available</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-medium text-text-primary mb-2">Ancient Whispers</h3>
+                            <p class="text-text-secondary text-sm mb-3">Watercolor • 22" × 30"</p>
+                            <p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                                "Deep in the old growth forest, where time moves differently and every breath carries the wisdom of centuries. This piece captures that sacred stillness."
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-accent-500 bg-accent-100 px-2 py-1 rounded-full">peaceful</span>
+                                    <span class="text-xs text-success-300 bg-success-50 px-2 py-1 rounded-full">mystical</span>
+                                </div>
+                                <span class="font-medium text-text-primary">$2,800</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Artwork Item 5 -->
+                <div class="masonry-item floating-gallery artwork-item" data-category="abstracts" data-emotion="contemplative">
+                    <div class="bg-surface rounded-2xl overflow-hidden shadow-soft artwork-3d cursor-pointer">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1696735406081-f592935dc1db"
+                                 alt="Cosmic abstract painting with deep blues and purples, representing the vastness of space and inner reflection"
+                                 class="w-full h-auto object-cover lazy-load"
+                                 loading="lazy"
+                                 onerror="this.src='https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=600&auto=format&fit=crop'; this.onerror=null;">
+                            <div class="absolute top-4 right-4 action-buttons">
+                                <button class="wishlist-heart action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </button>
+                                <button class="share-btn action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <span class="bg-success/80 backdrop-blur-sm text-text-primary text-xs px-3 py-1 rounded-full font-medium">Available</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-medium text-text-primary mb-2">Cosmic Meditation</h3>
+                            <p class="text-text-secondary text-sm mb-3">Mixed Media • 36" × 24"</p>
+                            <p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                                "Inspired by late-night stargazing sessions, this piece explores the connection between inner space and outer cosmos, finding infinity in both directions."
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-primary-500 bg-primary-100 px-2 py-1 rounded-full">contemplative</span>
+                                    <span class="text-xs text-accent-500 bg-accent-100 px-2 py-1 rounded-full">transcendent</span>
+                                </div>
+                                <span class="font-medium text-text-primary">$4,200</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Artwork Item 6 -->
+                <div class="masonry-item floating-gallery artwork-item" data-category="portraits" data-emotion="peaceful">
+                    <div class="bg-surface rounded-2xl overflow-hidden shadow-soft artwork-3d cursor-pointer">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1594172104199-689a78604f62" 
+                                 alt="Gentle portrait of a child in natural light, capturing innocence and wonder with soft, nurturing brushstrokes" 
+                                 class="w-full h-auto object-cover lazy-load"
+                                 onerror="this.src='https://images.pexels.com/photos/1183992/pexels-photo-1183992.jpeg?auto=compress&cs=tinysrgb&w=600'; this.onerror=null;">
+                            <div class="absolute top-4 right-4 action-buttons">
+                                <button class="wishlist-heart action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </button>
+                                <button class="share-btn action-btn bg-surface/80 backdrop-blur-sm hover:bg-surface transition-contemplative">
+                                    <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <span class="bg-warning/80 backdrop-blur-sm text-text-primary text-xs px-3 py-1 rounded-full font-medium">Commission</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-medium text-text-primary mb-2">Innocent Wonder</h3>
+                            <p class="text-text-secondary text-sm mb-3">Oil on canvas • 16" × 20"</p>
+                            <p class="text-text-secondary text-sm mb-4 leading-relaxed">
+                                "Capturing that fleeting moment when curiosity meets contentment, this portrait celebrates the pure joy found in simple discoveries and quiet moments."
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-accent-500 bg-accent-100 px-2 py-1 rounded-full">peaceful</span>
+                                    <span class="text-xs text-success-300 bg-success-50 px-2 py-1 rounded-full">joyful</span>
+                                </div>
+                                <span class="font-medium text-text-primary">$2,600</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-16">
+                <button id="loadMoreBtn" class="load-more-btn bg-primary hover:bg-primary-300 text-text-primary font-medium transition-artwork shadow-soft hover:shadow-deep">
+                    <span>~ discover more treasures ~</span>
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Artwork Detail Modal -->
+    <div id="artworkModal" class="fixed inset-0 z-50 hidden modal-backdrop">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content bg-surface rounded-2xl shadow-deep max-w-4xl w-full max-h-screen overflow-y-auto">
+                <div class="modal-padding">
+                    <div class="flex justify-between items-start mb-6">
+                        <h2 class="font-display text-2xl md:text-3xl font-medium text-text-primary" id="modalTitle">Artwork Title</h2>
+                        <button id="closeModal" class="p-2 hover:bg-primary-100 rounded-lg transition-contemplative flex-shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="modal-grid">
+                        <div>
+                            <img id="modalImage" src="" alt="" class="w-full h-auto rounded-xl shadow-soft">
+                        </div>
+                        <div>
+                            <div class="space-y-6">
+                                <div>
+                                    <h3 class="font-medium text-text-primary mb-2">~ creation story ~</h3>
+                                    <p id="modalStory" class="text-text-secondary leading-relaxed text-sm md:text-base"></p>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="font-medium text-text-primary mb-2">~ technical details ~</h3>
+                                    <div class="space-y-2 text-sm text-text-secondary">
+                                        <p><span class="font-medium">Medium:</span> <span id="modalMedium"></span></p>
+                                        <p><span class="font-medium">Dimensions:</span> <span id="modalDimensions"></span></p>
+                                        <p><span class="font-medium">Year:</span> <span id="modalYear">2024</span></p>
+                                        <p><span class="font-medium">Status:</span> <span id="modalStatus"></span></p>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="font-medium text-text-primary mb-2">~ emotional resonance ~</h3>
+                                    <div id="modalEmotions" class="flex flex-wrap gap-2"></div>
+                                </div>
+                                
+                                <div class="pt-6 border-t border-muted">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="font-display text-xl md:text-2xl font-medium text-text-primary" id="modalPrice">$0</span>
+                                        <div class="flex space-x-3">
+                                            <button class="wishlist-heart w-10 h-10 md:w-12 md:h-12 bg-primary-100 rounded-full flex items-center justify-center hover:bg-primary-200 transition-contemplative">
+                                                <svg class="w-5 h-5 md:w-6 md:h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                                </svg>
+                                            </button>
+                                            <button class="share-btn w-10 h-10 md:w-12 md:h-12 bg-accent-100 rounded-full flex items-center justify-center hover:bg-accent-200 transition-contemplative">
+                                                <svg class="w-5 h-5 md:w-6 md:h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="modal-action-buttons">
+                                        <button class="modal-action-btn bg-primary hover:bg-primary-300 text-text-primary font-medium transition-artwork">
+                                            Inquire About Purchase
+                                        </button>
+                                        <button class="modal-action-btn bg-accent hover:bg-accent-400 text-text-primary font-medium transition-artwork">
+                                            Commission Similar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-surface">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-300 to-accent-300 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-xl font-medium text-artistic-gradient">Artisan Canvas</span>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="journal.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Journal</a>
+                    <a href="connect.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Connect</a>
+                    <a href="available_works.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Available Works</a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-muted text-center">
+                <p class="text-text-muted text-sm">
+                    © 2025 Artisan Canvas. All Rights Reserved. ~ Created with contemplative intention ~
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+    // Enhanced Mobile Menu Functionality - CONSISTENT
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let mobileMenuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mobileMenuOpen = !mobileMenuOpen;
+
+        if (mobileMenuOpen) {
+            mobileMenu.classList.add('active');
+            mobileMenuBtn.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        } else {
+            mobileMenu.classList.remove('active');
+            mobileMenuBtn.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Close mobile menu when clicking outside - CONSISTENT
+    document.addEventListener('click', (e) => {
+        if (mobileMenuOpen && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            mobileMenu.classList.remove('active');
+            mobileMenuBtn.classList.remove('active');
+            mobileMenuOpen = false;
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Close mobile menu on window resize to desktop size - CONSISTENT
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768 && mobileMenuOpen) {
+            mobileMenu.classList.remove('active');
+            mobileMenuBtn.classList.remove('active');
+            mobileMenuOpen = false;
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Close mobile menu when clicking on menu links - CONSISTENT
+    document.querySelectorAll('.mobile-menu-link').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            mobileMenuBtn.classList.remove('active');
+            mobileMenuOpen = false;
+            document.body.style.overflow = '';
+        });
+    });
+    
+    // Category filtering
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const artworkItems = document.querySelectorAll('.artwork-item');
+    
+    categoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const category = btn.dataset.category;
+            
+            // Update active button
+            categoryBtns.forEach(b => {
+                b.classList.remove('active', 'bg-primary', 'text-text-primary');
+                b.classList.add('bg-surface', 'text-text-secondary');
+            });
+            btn.classList.add('active', 'bg-primary', 'text-text-primary');
+            btn.classList.remove('bg-surface', 'text-text-secondary');
+            
+            // Filter artworks
+            artworkItems.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                    item.style.opacity = '0';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                    }, 100);
+                } else {
+                    item.style.opacity = '0';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    });
+    
+    // Emotion-based search
+    const emotionSearch = document.getElementById('emotionSearch');
+    emotionSearch.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        
+        artworkItems.forEach(item => {
+            const emotion = item.dataset.emotion.toLowerCase();
+            const emotions = item.querySelectorAll('.text-xs');
+            let hasEmotion = emotion.includes(searchTerm);
+            
+            emotions.forEach(tag => {
+                if (tag.textContent.toLowerCase().includes(searchTerm)) {
+                    hasEmotion = true;
+                }
+            });
+            
+            if (searchTerm === '' || hasEmotion) {
+                item.style.display = 'block';
+                item.style.opacity = '1';
+            } else {
+                item.style.opacity = '0';
+                setTimeout(() => {
+                    item.style.display = 'none';
+                }, 300);
+            }
+        });
+    });
+    
+    // Wishlist functionality
+    document.querySelectorAll('.wishlist-heart').forEach(heart => {
+        heart.addEventListener('click', (e) => {
+            e.stopPropagation();
+            heart.classList.toggle('active');
+            
+            if (heart.classList.contains('active')) {
+                heart.querySelector('svg').setAttribute('fill', 'currentColor');
+            } else {
+                heart.querySelector('svg').setAttribute('fill', 'none');
+            }
+        });
+    });
+    
+    // Share functionality
+    document.querySelectorAll('.share-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Beautiful Artwork - Artisan Canvas',
+                    text: 'Check out this amazing artwork!',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback - copy to clipboard
+                navigator.clipboard.writeText(window.location.href);
+                
+                // Show feedback
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<svg class="w-5 h-5 text-success-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            }
+        });
+    });
+    
+    // Artwork modal functionality
+    const modal = document.getElementById('artworkModal');
+    const closeModal = document.getElementById('closeModal');
+    
+    document.querySelectorAll('.artwork-3d').forEach(artwork => {
+        artwork.addEventListener('click', () => {
+            // Get artwork data
+            const title = artwork.querySelector('h3').textContent;
+            const image = artwork.querySelector('img');
+            const medium = artwork.querySelector('.text-text-secondary').textContent.split('•')[0].trim();
+            const dimensions = artwork.querySelector('.text-text-secondary').textContent.split('•')[1].trim();
+            const story = artwork.querySelector('.leading-relaxed').textContent;
+            const price = artwork.querySelector('.font-medium.text-text-primary:last-child')?.textContent || 'Contact for pricing';
+            const emotions = Array.from(artwork.querySelectorAll('.text-xs')).map(tag => tag.textContent);
+            const status = artwork.querySelector('.rounded-full').textContent;
+            
+            // Populate modal
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalImage').src = image.src;
+            document.getElementById('modalImage').alt = image.alt;
+            document.getElementById('modalMedium').textContent = medium;
+            document.getElementById('modalDimensions').textContent = dimensions;
+            document.getElementById('modalStory').textContent = story;
+            document.getElementById('modalPrice').textContent = price;
+            document.getElementById('modalStatus').textContent = status;
+            
+            // Populate emotions
+            const emotionsContainer = document.getElementById('modalEmotions');
+            emotionsContainer.innerHTML = emotions.map(emotion => 
+                `<span class="text-xs text-accent-500 bg-accent-100 px-3 py-1 rounded-full">${emotion}</span>`
+            ).join('');
+            
+            // Show modal
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+    
+    closeModal.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    });
+    
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+    });
+    
+    // Filter animations
+    setTimeout(() => {
+        document.querySelectorAll('.filter-slide').forEach((filter, index) => {
+            setTimeout(() => {
+                filter.classList.add('active');
+            }, index * 100);
+        });
+    }, 500);
+    
+    // Lazy loading simulation
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '50px'
+    };
+    
+    const imageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.classList.remove('lazy-placeholder');
+                imageObserver.unobserve(img);
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.lazy-load').forEach(img => {
+        img.classList.add('lazy-placeholder');
+        imageObserver.observe(img);
+    });
+    
+    // Load more functionality
+    document.getElementById('loadMoreBtn').addEventListener('click', () => {
+        // Simulate loading more artworks
+        const btn = document.getElementById('loadMoreBtn');
+        const originalText = btn.innerHTML;
+        
+        btn.innerHTML = '<span>~ loading treasures ~</span><svg class="w-5 h-5 animate-spin flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>';
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            // Here you would typically load more content
+        }, 2000);
+    });
+    
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors - Misted Serenity Palette */
+  --color-primary: #E6E0F0; /* lavender-200 - Misted lavender for contemplative brand foundation */
+  --color-primary-50: #F5F3F8; /* lavender-50 */
+  --color-primary-100: #EDE8F4; /* lavender-100 */
+  --color-primary-200: #E6E0F0; /* lavender-200 */
+  --color-primary-300: #D4C9E3; /* lavender-300 */
+  --color-primary-500: #B8A8D1; /* lavender-500 */
+  --color-primary-700: #8B7AA8; /* lavender-700 */
+  
+  /* Secondary Colors */
+  --color-secondary: #F5F2E8; /* stone-100 - Warm beige providing gentle content canvas */
+  --color-secondary-50: #FEFCF9; /* stone-50 */
+  --color-secondary-100: #F5F2E8; /* stone-100 */
+  --color-secondary-200: #EDE8DC; /* stone-200 */
+  --color-secondary-300: #E0D8C8; /* stone-300 */
+  
+  /* Accent Colors */
+  --color-accent: #B8C5D6; /* blue-gray-300 - Muted blue for interactive focus moments */
+  --color-accent-100: #E2E8F0; /* blue-gray-100 */
+  --color-accent-200: #CBD5E1; /* blue-gray-200 */
+  --color-accent-300: #B8C5D6; /* blue-gray-300 */
+  --color-accent-400: #94A3B8; /* blue-gray-400 */
+  --color-accent-500: #64748B; /* blue-gray-500 */
+  
+  /* Background & Surface */
+  --color-background: #FEFCF9; /* cream-50 - Softest cream for extended reading comfort */
+  --color-surface: #F0E6E8; /* rose-50 - Faint pink for subtle content elevation */
+  --color-surface-100: #F8F4F5; /* rose-25 */
+  --color-surface-200: #F0E6E8; /* rose-50 */
+  
+  /* Text Colors */
+  --color-text-primary: #2D2A32; /* gray-800 - Deep charcoal for clear readability */
+  --color-text-secondary: #6B6570; /* gray-500 - Medium gray for supporting information hierarchy */
+  --color-text-muted: #9CA3AF; /* gray-400 */
+  
+  /* Status Colors */
+  --color-success: #A8C4A2; /* green-300 - Sage green for positive confirmation moments */
+  --color-success-50: #F0F9FF; /* green-50 */
+  --color-success-100: #DCFCE7; /* green-100 */
+  --color-success-300: #A8C4A2; /* green-300 */
+  
+  --color-warning: #E6C79C; /* amber-200 - Warm amber for gentle attention guidance */
+  --color-warning-50: #FFFBEB; /* amber-50 */
+  --color-warning-100: #FEF3C7; /* amber-100 */
+  --color-warning-200: #E6C79C; /* amber-200 */
+  
+  --color-error: #D4A5A5; /* red-300 - Dusty rose for helpful concern communication */
+  --color-error-50: #FEF2F2; /* red-50 */
+  --color-error-100: #FEE2E2; /* red-100 */
+  --color-error-300: #D4A5A5; /* red-300 */
+  
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(45, 42, 50, 0.08);
+  --shadow-deep: 0 8px 32px rgba(45, 42, 50, 0.12);
+  --shadow-organic: 0 6px 24px rgba(45, 42, 50, 0.06);
+  
+  /* Animation Durations */
+  --duration-fast: 300ms;
+  --duration-medium: 400ms;
+  --duration-slow: 600ms;
+  
+  /* Border Opacity */
+  --border-opacity: 0.3;
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  
+  .font-accent {
+    font-family: 'Crimson Text', serif;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-text-primary font-medium px-6 py-3 rounded-lg transition-all duration-300 hover:shadow-soft;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-text-primary font-medium px-6 py-3 rounded-lg border border-accent/30 transition-all duration-300 hover:shadow-soft;
+  }
+  
+  .card-elevated {
+    @apply bg-surface rounded-xl shadow-soft transition-all duration-400 hover:shadow-deep;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-700 to-accent-500 bg-clip-text text-transparent;
+  }
+  
+  .border-muted {
+    border-color: rgba(184, 197, 214, var(--border-opacity));
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .animate-gentle {
+    animation: gentle-float 6s ease-in-out infinite;
+  }
+  
+  .transition-contemplative {
+    transition: all var(--duration-fast) ease-out;
+  }
+  
+  .transition-reveal {
+    transition: all var(--duration-medium) ease-out;
+  }
+  
+  .transition-artwork {
+    transition: all var(--duration-slow) ease-out;
+  }
+}
+
+/* Keyframes */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 4px;
+  opacity: 0.6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-400);
+}

@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Works - Artisan Canvas</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+    /* Prevent horizontal scrolling */
+    body {
+        overflow-x: hidden;
+    }
+        
+        /* Floating artwork animations - with enhanced spacing between images */
+        .floating-artwork {
+            animation: gentle-float 8s ease-in-out infinite;
+            z-index: 5; /* Lower than navigation z-index of 50 */
+            opacity: 0.5; /* Further reduced opacity for less visual interference */
+        }
+        
+        .floating-artwork:nth-child(2) {
+            animation-delay: -2s;
+        }
+        
+        .floating-artwork:nth-child(3) {
+            animation-delay: -4s;
+        }
+        
+        /* Enhanced floating artwork positioning with increased spacing between images */
+        .floating-artwork:nth-child(1) {
+            top: 160px !important; /* Adjusted from 180px for better spacing */
+            left: 1.5rem !important; /* Slightly reduced to prevent left edge interference */
+        }
+        
+        .floating-artwork:nth-child(2) {
+            top: 280px !important; /* Increased from 220px to create more space from first image */
+            right: 1.5rem !important; /* Consistent spacing */
+        }
+        
+        .floating-artwork:nth-child(3) {
+            bottom: 160px !important; /* Increased from 220px for better clearance and spacing */
+            left: 2.5rem !important; /* Adjusted positioning with more left margin */
+        }
+        
+        /* Enhanced responsive adjustments for floating artwork with better spacing */
+        @media (max-width: 1280px) {
+            .floating-artwork:nth-child(1) {
+                top: 180px !important; /* Extra clearance on smaller screens */
+                left: 1rem !important;
+                width: 3.5rem !important; /* Smaller size */
+                height: 5rem !important; /* Smaller size */
+            }
+            
+            .floating-artwork:nth-child(2) {
+                top: 300px !important; /* Increased spacing from first image */
+                right: 1rem !important;
+                width: 2.5rem !important; /* Smaller size */
+                height: 3.5rem !important; /* Smaller size */
+            }
+            
+            .floating-artwork:nth-child(3) {
+                bottom: 180px !important; /* Better spacing from second image */
+                left: 1.5rem !important; /* More left margin */
+                width: 4rem !important; /* Smaller size */
+                height: 2.5rem !important; /* Smaller size */
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .floating-artwork:nth-child(1) {
+                top: 200px !important;
+                left: 0.75rem !important;
+                width: 3rem !important; /* Further size reduction */
+                height: 4rem !important;
+            }
+            
+            .floating-artwork:nth-child(2) {
+                top: 320px !important; /* Enhanced spacing for tablet view */
+                right: 0.75rem !important;
+                width: 2rem !important;
+                height: 3rem !important;
+            }
+            
+            .floating-artwork:nth-child(3) {
+                bottom: 200px !important; /* Better separation */
+                left: 1rem !important; /* Improved left positioning */
+                width: 3.5rem !important;
+                height: 2rem !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .floating-artwork {
+                display: none; /* Hide floating artwork on mobile to prevent any overlap issues */
+            }
+        }
+        
+        @keyframes gentle-float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(-0.5deg);
+            }
+            75% {
+                transform: translateY(-20px) rotate(0.5deg);
+            }
+        }
+        
+        /* Breathing pulse animation */
+        .breathing-pulse {
+            animation: breathing 6s ease-in-out infinite;
+        }
+        
+        @keyframes breathing {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.02);
+                opacity: 1;
+            }
+        }
+        
+        /* Hover interactions */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(45, 42, 50, 0.15);
+        }
+        
+        /* Navigation reveal */
+        .nav-hidden {
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.4s ease;
+        }
+        
+        .nav-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Gradient text effect */
+        .text-artistic-gradient {
+            background: linear-gradient(135deg, #8B7AA8, #B8C5D6, #D4C9E3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Filter animations */
+        .filter-slide {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-slide.active {
+            background: linear-gradient(135deg, #E6E0F0, #D4C9E3);
+            transform: scale(1.05);
+        }
+        
+        /* Artwork card hover effects */
+        .artwork-card {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .artwork-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 16px 48px rgba(45, 42, 50, 0.18);
+        }
+        
+        /* Price range slider */
+        .price-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: linear-gradient(to right, #E6E0F0, #B8C5D6);
+            border-radius: 3px;
+            outline: none;
+        }
+        
+        .price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #8B7AA8;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(45, 42, 50, 0.2);
+        }
+        
+        .price-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #8B7AA8;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(45, 42, 50, 0.2);
+        }
+        
+        /* Commission form animations */
+        .form-field {
+            transition: all 0.3s ease;
+        }
+        
+        .form-field:focus-within {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(45, 42, 50, 0.1);
+        }
+        
+        /* Testimonial overlay */
+        .testimonial-overlay {
+            backdrop-filter: blur(10px);
+            background: rgba(240, 230, 232, 0.9);
+        }
+        
+        /* Enhanced safe zone for main content to prevent overlap */
+        .hero-content-safe-zone {
+            position: relative;
+            z-index: 15; /* Increased from 10 to ensure priority over floating elements */
+            min-height: 250px; /* Increased from 200px for more spacing */
+            padding: 3rem 1rem; /* Increased from 2rem for extra padding */
+            margin-top: 1rem; /* Additional top margin for safety */
+        }
+        
+        /* Enhanced main content container with stronger visual separation */
+        .main-content-container {
+            position: relative;
+            z-index: 15; /* Matched with safe zone */
+            background: rgba(255, 255, 255, 0.05); /* Slightly more opaque for better separation */
+            backdrop-filter: blur(2px); /* Increased blur for better separation */
+            border-radius: 1.5rem; /* Slightly more rounded */
+            padding: 2rem; /* Increased padding */
+            box-shadow: 0 4px 20px rgba(45, 42, 50, 0.08); /* Added subtle shadow for depth */
+        }
+        
+        /* Enhanced navigation to ensure complete visual separation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px); /* Enhanced blur for better separation */
+        }
+        
+        /* Ensure floating artwork never interferes with interaction zones */
+        .floating-artwork {
+            pointer-events: none; /* Prevents any interaction interference */
+        }
+        
+        .floating-artwork:hover {
+            pointer-events: auto; /* Re-enable only on hover for visual feedback */
+        }
+        
+        /* Enhanced artwork grid spacing for better visual separation */
+        .artwork-grid-container {
+            gap: 2.5rem; /* Increased from default 2rem for more breathing room */
+        }
+        
+        /* Responsive grid spacing improvements */
+        @media (max-width: 1024px) {
+            .artwork-grid-container {
+                gap: 2rem; /* Slightly reduced on tablets */
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .artwork-grid-container {
+                gap: 1.5rem; /* Compact spacing on mobile */
+            }
+        }
+</style>
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fartisanca1436back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.12"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="bg-background text-text-primary overflow-x-hidden">
+    
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 nav-visible" id="navigation">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+        <div class="nav-container rounded-2xl shadow-soft">
+            <div class="flex items-center justify-between px-6 py-3">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-300 to-accent-300 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-xl font-medium text-artistic-gradient">Artisan Canvas</span>
+                </div>
+                
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center nav-links" style="gap: 2rem;">
+                    <a href="homepage.html" class="text-text-secondary hover:text-text-primary transition-contemplative">entrance</a>
+                    <a href="gallery.html" class="text-text-secondary hover:text-text-primary transition-contemplative">gallery chambers</a>
+                    <a href="about.html" class="text-text-secondary hover:text-text-primary transition-contemplative">artist's story</a>
+                    <a href="process.html" class="text-text-secondary hover:text-text-primary transition-contemplative">creative process</a>
+                    <a href="available_works.html" class="text-text-primary font-medium border-b-2 border-primary-300">collector's corner</a>
+                    <a href="journal.html" class="text-text-secondary hover:text-text-primary transition-contemplative">artist's journal</a>
+                    <a href="connect.html" class="text-text-secondary hover:text-text-primary transition-contemplative">connection space</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden relative">
+                    <button class="hamburger p-2 rounded-lg hover:bg-primary-100 transition-contemplative" id="mobileMenuBtn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    
+                    <!-- Mobile Menu -->
+                    <div class="mobile-menu" id="mobileMenu">
+                        <a href="homepage.html" class="mobile-menu-item">~ entrance ~</a>
+                        <a href="gallery.html" class="mobile-menu-item">~ gallery chambers ~</a>
+                        <a href="about.html" class="mobile-menu-item">~ artist's story ~</a>
+                        <a href="process.html" class="mobile-menu-item">~ creative process ~</a>
+                        <a href="available_works.html" class="mobile-menu-item active">~ collector's corner ~</a>
+                        <a href="journal.html" class="mobile-menu-item">~ artist's journal ~</a>
+                        <a href="connect.html" class="mobile-menu-item">~ connection space ~</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    
+<!-- Hero Section -->
+<section class="relative pt-32 pb-16 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-gradient-to-br from-background via-primary-50 to-surface-100"></div>
+        
+        <!-- Floating Artwork Previews -->
+        <div class="absolute inset-0">
+            <!-- Floating Artwork 1 - Repositioned for safe spacing -->
+            <div class="floating-artwork absolute w-24 h-32 hover-lift cursor-pointer opacity-60">
+                <div class="relative w-full h-full rounded-xl overflow-hidden shadow-organic">
+                    <img src="https://images.unsplash.com/photo-1629698299765-96d78b692191" 
+                         alt="Available abstract watercolor painting with flowing blues and purples" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=300&auto=format&fit=crop'; this.onerror=null;">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary-200/20 to-transparent"></div>
+                </div>
+            </div>
+            
+            <!-- Floating Artwork 2 - Repositioned for safe spacing -->
+            <div class="floating-artwork absolute w-20 h-28 hover-lift cursor-pointer opacity-60">
+                <div class="relative w-full h-full rounded-xl overflow-hidden shadow-organic">
+                    <img src="https://images.unsplash.com/photo-1729677840795-63607556722e" 
+                         alt="Available dreamy landscape painting with soft pastels" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://images.unsplash.com/photo-1693373830998-97c384f15eab'; this.onerror=null;">
+                    <div class="absolute inset-0 bg-gradient-to-t from-accent-200/20 to-transparent"></div>
+                </div>
+            </div>
+            
+            <!-- Floating Artwork 3 - Repositioned for safe spacing -->
+            <div class="floating-artwork absolute w-28 h-20 hover-lift cursor-pointer opacity-60">
+                <div class="relative w-full h-full rounded-xl overflow-hidden shadow-organic">
+                    <img src="https://images.unsplash.com/photo-1693373830998-97c384f15eab" 
+                         alt="Available minimalist geometric composition with warm earth tones" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://images.pexels.com/photos/1183992/pexels-photo-1183992.jpeg?auto=compress&cs=tinysrgb&w=300'; this.onerror=null;">
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface-200/20 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content with Enhanced Safe Zone -->
+        <div class="hero-content-safe-zone text-center max-w-4xl mx-auto px-6">
+            <div class="main-content-container">
+                <div class="space-y-6">
+                    <h1 class="font-display text-5xl md:text-6xl font-medium text-artistic-gradient leading-tight">
+                        Collector's Corner
+                    </h1>
+                    <p class="font-accent text-xl md:text-2xl text-text-secondary max-w-2xl mx-auto italic">
+                        "Each piece carries a story, waiting to find its perfect home and continue its emotional journey."
+                    </p>
+                    <p class="text-lg text-text-secondary max-w-3xl mx-auto leading-relaxed">
+                        Welcome to an intimate collection of available works, each piece carefully selected for collectors who value emotional resonance and artistic authenticity. Every artwork includes its creation story, technical insights, and the perfect specifications for your space.
+                    </p>
+                </div>
+            </div>
+        </div>
+</section>
+    
+    <!-- Filters & Search Section -->
+    <section class="py-12 px-6 bg-surface/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-surface rounded-2xl shadow-soft p-8">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Search & Categories -->
+                    <div class="flex-1">
+                        <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                            <div class="relative flex-1">
+                                <input type="text" placeholder="Search by emotion, style, or title..." 
+                                       class="w-full px-4 py-3 pl-12 bg-background rounded-xl border border-muted focus:outline-none focus:ring-2 focus:ring-primary-300 transition-contemplative">
+                                <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                            </div>
+                            <button class="px-6 py-3 bg-primary hover:bg-primary-300 text-text-primary rounded-xl transition-contemplative flex items-center space-x-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                                </svg>
+                                <span>Filter</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Category Filters -->
+                        <div class="flex flex-wrap gap-3">
+                            <button class="filter-slide active px-4 py-2 bg-primary text-text-primary rounded-lg text-sm font-medium">All Works</button>
+                            <button class="filter-slide px-4 py-2 bg-background hover:bg-primary-100 text-text-secondary rounded-lg text-sm font-medium transition-contemplative">Landscapes</button>
+                            <button class="filter-slide px-4 py-2 bg-background hover:bg-primary-100 text-text-secondary rounded-lg text-sm font-medium transition-contemplative">Abstracts</button>
+                            <button class="filter-slide px-4 py-2 bg-background hover:bg-primary-100 text-text-secondary rounded-lg text-sm font-medium transition-contemplative">Portraits</button>
+                            <button class="filter-slide px-4 py-2 bg-background hover:bg-primary-100 text-text-secondary rounded-lg text-sm font-medium transition-contemplative">Still Life</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Range Filter -->
+                    <div class="lg:w-80">
+                        <h3 class="font-display text-lg font-medium text-text-primary mb-4">Price Range</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between text-sm text-text-secondary">
+                                <span>$500</span>
+                                <span>$15,000</span>
+                            </div>
+                            <input type="range" min="500" max="15000" value="7500" class="price-slider w-full">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-text-primary font-medium">$500 - $7,500</span>
+                                <button class="text-xs text-accent-500 hover:text-accent-400 transition-contemplative">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+<!-- Available Artworks Grid -->
+<section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 artwork-grid-container" style="gap: 2.5rem;">
+                <!-- Artwork 1 -->
+                <div class="artwork-card bg-surface rounded-2xl overflow-hidden shadow-soft cursor-pointer">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1629698299765-96d78b692191" 
+                             alt="Ethereal Whispers - Original watercolor painting featuring flowing blues and purples with contemplative mood, 24x36 inches" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1702396745420-73cf6d93cba0'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary-200/40 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 bg-surface/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-surface transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-surface/80 backdrop-blur-sm rounded-full text-xs font-medium text-text-primary">Available</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-1">Ethereal Whispers</h3>
+                                <p class="text-text-secondary text-sm">Original Watercolor • 2024</p>
+                            </div>
+                            <span class="font-display text-lg font-medium text-accent-500">$2,850</span>
+                        </div>
+                        <p class="text-text-secondary text-sm mb-4 leading-relaxed">A contemplative exploration of flowing emotions, where gentle blues merge with soft purples to create a sense of peaceful introspection.</p>
+                        <div class="flex items-center justify-between text-xs text-text-muted mb-4">
+                            <span>24" × 36" • Framed</span>
+                            <span>Watercolor on Paper</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary hover:bg-primary-300 text-text-primary font-medium py-3 rounded-xl transition-contemplative">
+                                View Details
+                            </button>
+                            <button class="px-4 py-3 bg-background hover:bg-surface-100 border border-muted rounded-xl transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Artwork 2 -->
+                <div class="artwork-card bg-surface rounded-2xl overflow-hidden shadow-soft cursor-pointer">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1681235155981-b6553346cc41" 
+                             alt="Celestial Dreams - Original oil painting depicting dreamy landscape with soft pastels and ethereal lighting, 30x40 inches" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1704822670164-417aed5d51dc'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-accent-200/40 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 bg-surface/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-surface transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-surface/80 backdrop-blur-sm rounded-full text-xs font-medium text-text-primary">Available</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-1">Celestial Dreams</h3>
+                                <p class="text-text-secondary text-sm">Original Oil • 2024</p>
+                            </div>
+                            <span class="font-display text-lg font-medium text-accent-500">$4,200</span>
+                        </div>
+                        <p class="text-text-secondary text-sm mb-4 leading-relaxed">An ethereal landscape that captures the magic of twilight, where earth meets sky in a dance of soft pastels and gentle light.</p>
+                        <div class="flex items-center justify-between text-xs text-text-muted mb-4">
+                            <span>30" × 40" • Framed</span>
+                            <span>Oil on Canvas</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary hover:bg-primary-300 text-text-primary font-medium py-3 rounded-xl transition-contemplative">
+                                View Details
+                            </button>
+                            <button class="px-4 py-3 bg-background hover:bg-surface-100 border border-muted rounded-xl transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Artwork 3 -->
+                <div class="artwork-card bg-surface rounded-2xl overflow-hidden shadow-soft cursor-pointer">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1704822670164-417aed5d51dc" 
+                             alt="Gentle Solitude - Original acrylic portrait study with emotional depth and dramatic lighting, 18x24 inches" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1702396745420-73cf6d93cba0'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-200/40 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 bg-surface/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-surface transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-warning/80 backdrop-blur-sm rounded-full text-xs font-medium text-text-primary">Reserved</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-1">Gentle Solitude</h3>
+                                <p class="text-text-secondary text-sm">Original Acrylic • 2024</p>
+                            </div>
+                            <span class="font-display text-lg font-medium text-text-muted line-through">$1,950</span>
+                        </div>
+                        <p class="text-text-secondary text-sm mb-4 leading-relaxed">An intimate portrait study exploring the beauty of quiet contemplation, where light and shadow create emotional depth.</p>
+                        <div class="flex items-center justify-between text-xs text-text-muted mb-4">
+                            <span>18" × 24" • Framed</span>
+                            <span>Acrylic on Canvas</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-text-muted text-background font-medium py-3 rounded-xl cursor-not-allowed" disabled>
+                                Reserved
+                            </button>
+                            <button class="px-4 py-3 bg-background hover:bg-surface-100 border border-muted rounded-xl transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Artwork 4 -->
+                <div class="artwork-card bg-surface rounded-2xl overflow-hidden shadow-soft cursor-pointer">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1702396745420-73cf6d93cba0" 
+                             alt="Morning Reflections - Original mixed media landscape with warm earth tones and peaceful composition, 20x30 inches" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1618162316656-a38d0ee4cbd6'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary-200/40 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 bg-surface/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-surface transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7-682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-surface/80 backdrop-blur-sm rounded-full text-xs font-medium text-text-primary">Available</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-1">Morning Reflections</h3>
+                                <p class="text-text-secondary text-sm">Mixed Media • 2024</p>
+                            </div>
+                            <span class="font-display text-lg font-medium text-accent-500">$3,400</span>
+                        </div>
+                        <p class="text-text-secondary text-sm mb-4 leading-relaxed">A serene landscape capturing the golden hour's gentle embrace, where warm earth tones create a sense of peaceful awakening.</p>
+                        <div class="flex items-center justify-between text-xs text-text-muted mb-4">
+                            <span>20" × 30" • Framed</span>
+                            <span>Mixed Media</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary hover:bg-primary-300 text-text-primary font-medium py-3 rounded-xl transition-contemplative">
+                                View Details
+                            </button>
+                            <button class="px-4 py-3 bg-background hover:bg-surface-100 border border-muted rounded-xl transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Artwork 5 -->
+                <div class="artwork-card bg-surface rounded-2xl overflow-hidden shadow-soft cursor-pointer">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1480450983945-9205148e5cc0" 
+                             alt="Abstract Emotions - Original abstract painting exploring color relationships and emotional expression, 36x48 inches" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=600&auto=format&fit=crop'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-accent-200/40 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 bg-surface/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-surface transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-surface/80 backdrop-blur-sm rounded-full text-xs font-medium text-text-primary">Available</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-1">Abstract Emotions</h3>
+                                <p class="text-text-secondary text-sm">Original Acrylic • 2024</p>
+                            </div>
+                            <span class="font-display text-lg font-medium text-accent-500">$5,800</span>
+                        </div>
+                        <p class="text-text-secondary text-sm mb-4 leading-relaxed">A bold exploration of color and form, where abstract elements dance together to create an emotional symphony on canvas.</p>
+                        <div class="flex items-center justify-between text-xs text-text-muted mb-4">
+                            <span>36" × 48" • Framed</span>
+                            <span>Acrylic on Canvas</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary hover:bg-primary-300 text-text-primary font-medium py-3 rounded-xl transition-contemplative">
+                                View Details
+                            </button>
+                            <button class="px-4 py-3 bg-background hover:bg-surface-100 border border-muted rounded-xl transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Artwork 6 -->
+                <div class="artwork-card bg-surface rounded-2xl overflow-hidden shadow-soft cursor-pointer">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1618162316656-a38d0ee4cbd6" 
+                             alt="Quiet Moments - Original watercolor still life with delicate flowers and soft natural lighting, 16x20 inches" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.pexels.com/photos/1183992/pexels-photo-1183992.jpeg?auto=compress&cs=tinysrgb&w=600'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-200/40 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 bg-surface/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-surface transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-surface/80 backdrop-blur-sm rounded-full text-xs font-medium text-text-primary">Available</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="font-display text-xl font-medium text-text-primary mb-1">Quiet Moments</h3>
+                                <p class="text-text-secondary text-sm">Original Watercolor • 2024</p>
+                            </div>
+                            <span class="font-display text-lg font-medium text-accent-500">$1,650</span>
+                        </div>
+                        <p class="text-text-secondary text-sm mb-4 leading-relaxed">A delicate still life celebrating the beauty of simple moments, where soft light illuminates nature's gentle details.</p>
+                        <div class="flex items-center justify-between text-xs text-text-muted mb-4">
+                            <span>16" × 20" • Framed</span>
+                            <span>Watercolor on Paper</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button class="flex-1 bg-primary hover:bg-primary-300 text-text-primary font-medium py-3 rounded-xl transition-contemplative">
+                                View Details
+                            </button>
+                            <button class="px-4 py-3 bg-background hover:bg-surface-100 border border-muted rounded-xl transition-contemplative">
+                                <svg class="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More -->
+            <div class="text-center mt-16">
+                <button class="bg-surface hover:bg-surface-100 text-text-primary font-medium px-8 py-4 rounded-xl border border-muted transition-contemplative shadow-soft hover:shadow-deep">
+                    Load More Artworks
+                </button>
+            </div>
+        </div>
+</section>
+    
+    <!-- Commission Section -->
+    <section class="py-20 px-6 bg-gradient-to-br from-primary-50 to-surface-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-4">
+                    ~ commission a personal piece ~
+                </h2>
+                <p class="font-accent text-lg text-text-secondary italic max-w-2xl mx-auto">
+                    "Let's create something uniquely yours, a piece that speaks to your soul and transforms your space."
+                </p>
+            </div>
+            
+            <div class="bg-surface rounded-2xl shadow-soft p-8">
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="form-field">
+                            <label class="block text-sm font-medium text-text-primary mb-2">Your Name</label>
+                            <input type="text" class="w-full px-4 py-3 bg-background rounded-xl border border-muted focus:outline-none focus:ring-2 focus:ring-primary-300 transition-contemplative" placeholder="Enter your name">
+                        </div>
+                        <div class="form-field">
+                            <label class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 bg-background rounded-xl border border-muted focus:outline-none focus:ring-2 focus:ring-primary-300 transition-contemplative" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="form-field">
+                            <label class="block text-sm font-medium text-text-primary mb-2">Preferred Size</label>
+                            <select class="w-full px-4 py-3 bg-background rounded-xl border border-muted focus:outline-none focus:ring-2 focus:ring-primary-300 transition-contemplative">
+                                <option>Select size range</option>
+                                <option>Small (12" × 16")</option>
+                                <option>Medium (18" × 24")</option>
+                                <option>Large (24" × 36")</option>
+                                <option>Extra Large (30" × 40"+)</option>
+                                <option>Custom Size</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label class="block text-sm font-medium text-text-primary mb-2">Budget Range</label>
+                            <select class="w-full px-4 py-3 bg-background rounded-xl border border-muted focus:outline-none focus:ring-2 focus:ring-primary-300 transition-contemplative">
+                                <option>Select budget range</option>
+                                <option>$1,000 - $2,500</option>
+                                <option>$2,500 - $5,000</option>
+                                <option>$5,000 - $10,000</option>
+                                <option>$10,000+</option>
+                                <option>Let's discuss</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label class="block text-sm font-medium text-text-primary mb-2">Project Timeline</label>
+                        <select class="w-full px-4 py-3 bg-background rounded-xl border border-muted focus:outline-none focus:ring-2 focus:ring-primary-300 transition-contemplative">
+                            <option>Select preferred timeline</option>
+                            <option>No rush - when inspiration strikes</option>
+                            <option>3-6 months</option>
+                            <option>2-3 months</option>
+                            <option>1-2 months</option>
+                            <option>Specific deadline (please specify below)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label class="block text-sm font-medium text-text-primary mb-2">Your Vision</label>
+                        <textarea rows="5" class="w-full px-4 py-3 bg-background rounded-xl border border-muted focus:outline-none focus:ring-2 focus:ring-primary-300 transition-contemplative resize-none" placeholder="Share your vision, emotions you'd like to capture, colors that speak to you, or any inspiration you have in mind. The more you share, the better I can understand your artistic desires..."></textarea>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label class="block text-sm font-medium text-text-primary mb-2">Space & Context</label>
+                        <textarea rows="3" class="w-full px-4 py-3 bg-background rounded-xl border border-muted focus:outline-none focus:ring-2 focus:ring-primary-300 transition-contemplative resize-none" placeholder="Tell me about the space where this piece will live. What's the room like? What feeling do you want to create there?"></textarea>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <input type="checkbox" id="newsletter" class="w-5 h-5 text-primary-300 bg-background border-muted rounded focus:ring-primary-300">
+                        <label for="newsletter" class="text-sm text-text-secondary">I'd love to receive updates about your artistic journey and new available works</label>
+                    </div>
+                    
+                    <div class="text-center pt-4">
+                        <button type="submit" class="bg-primary hover:bg-primary-300 text-text-primary font-medium px-8 py-4 rounded-xl transition-contemplative shadow-soft hover:shadow-deep">
+                            Begin Our Creative Conversation
+                        </button>
+                        <p class="text-xs text-text-muted mt-3">I'll respond within 24-48 hours to discuss your vision</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Collector Testimonials -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-medium text-artistic-gradient mb-4">
+                    ~ collector stories ~
+                </h2>
+                <p class="font-accent text-lg text-text-secondary italic">
+                    Voices from those who've welcomed my art into their lives
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-overlay rounded-2xl p-6 shadow-soft hover-lift">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1728921295250-e1babfbe4b76" 
+                             alt="Portrait of Sarah Chen, art collector and interior designer" 
+                             class="w-12 h-12 rounded-full object-cover mr-4"
+                             onerror="this.src='https://images.unsplash.com/photo-1692897432776-1fab0c5c2f4d'; this.onerror=null;">
+                        <div>
+                            <h4 class="font-medium text-text-primary">Sarah Chen</h4>
+                            <p class="text-sm text-text-secondary">Interior Designer</p>
+                        </div>
+                    </div>
+                    <p class="text-text-secondary text-sm leading-relaxed italic mb-4">
+                        "The piece I commissioned has become the emotional center of my living room. Every morning, I find myself pausing to appreciate how it captures the gentle light and creates such a sense of peace."
+                    </p>
+                    <div class="flex items-center text-xs text-text-muted">
+                        <span>Commissioned "Morning Serenity" • 2024</span>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-overlay rounded-2xl p-6 shadow-soft hover-lift">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1692897432776-1fab0c5c2f4d" 
+                             alt="Portrait of Michael Rodriguez, private art collector" 
+                             class="w-12 h-12 rounded-full object-cover mr-4"
+                             onerror="this.src='https://images.unsplash.com/photo-1632388693650-0725ac74dfba'; this.onerror=null;">
+                        <div>
+                            <h4 class="font-medium text-text-primary">Michael Rodriguez</h4>
+                            <p class="text-sm text-text-secondary">Private Collector</p>
+                        </div>
+                    </div>
+                    <p class="text-text-secondary text-sm leading-relaxed italic mb-4">
+                        "What sets this artist apart is the emotional intelligence in every piece. 'Ethereal Whispers' speaks to something deep within me every time I see it. It's not just art—it's a daily meditation."
+                    </p>
+                    <div class="flex items-center text-xs text-text-muted">
+                        <span>Owns "Ethereal Whispers" • 2024</span>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-overlay rounded-2xl p-6 shadow-soft hover-lift">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1632388693650-0725ac74dfba" 
+                             alt="Portrait of Emma Thompson, gallery curator and art enthusiast" 
+                             class="w-12 h-12 rounded-full object-cover mr-4"
+                             onerror="this.src='https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=100&auto=format&fit=crop'; this.onerror=null;">
+                        <div>
+                            <h4 class="font-medium text-text-primary">Emma Thompson</h4>
+                            <p class="text-sm text-text-secondary">Gallery Curator</p>
+                        </div>
+                    </div>
+                    <p class="text-text-secondary text-sm leading-relaxed italic mb-4">
+                        "The purchasing experience was as thoughtful as the artwork itself. Every detail was handled with care, from the personal consultation to the beautiful presentation. This is how art should be shared."
+                    </p>
+                    <div class="flex items-center text-xs text-text-muted">
+                        <span>Commissioned "Celestial Dreams" • 2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Shipping & Services -->
+    <section class="py-16 px-6 bg-surface/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Secure Shipping -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-text-primary mb-2">Secure Shipping</h3>
+                    <p class="text-text-secondary text-sm">Professional packaging and insured delivery worldwide. Each piece travels with the same care it was created with.</p>
+                </div>
+                
+                <!-- Authentication -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-accent-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-text-primary mb-2">Certificate of Authenticity</h3>
+                    <p class="text-text-secondary text-sm">Every original work includes a signed certificate with creation details, ensuring your investment's provenance.</p>
+                </div>
+                
+                <!-- Personal Service -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-surface-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-text-primary mb-2">Personal Connection</h3>
+                    <p class="text-text-secondary text-sm">Direct communication with the artist for framing advice, placement suggestions, and ongoing relationship.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-surface">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-300 to-accent-300 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-xl font-medium text-artistic-gradient">Artisan Canvas</span>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="journal.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Journal</a>
+                    <a href="connect.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Connect</a>
+                    <a href="available_works.html" class="text-text-secondary hover:text-text-primary transition-contemplative">Available Works</a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-muted text-center">
+                <p class="text-text-muted text-sm">
+                    © 2025 Artisan Canvas. All Rights Reserved. ~ Created with contemplative intention ~
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // No custom cursor functionality
+        
+        // Filter functionality
+        document.querySelectorAll('.filter-slide').forEach(filter => {
+            filter.addEventListener('click', () => {
+                document.querySelectorAll('.filter-slide').forEach(f => f.classList.remove('active'));
+                filter.classList.add('active');
+            });
+        });
+        
+        // Price range slider
+        const priceSlider = document.querySelector('.price-slider');
+        if (priceSlider) {
+            priceSlider.addEventListener('input', (e) => {
+                const value = e.target.value;
+                const max = e.target.max;
+                const percentage = (value / max) * 100;
+                e.target.style.background = `linear-gradient(to right, #8B7AA8 0%, #8B7AA8 ${percentage}%, #E6E0F0 ${percentage}%, #B8C5D6 100%)`;
+            });
+        }
+        
+        // Artwork card interactions
+        document.querySelectorAll('.artwork-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-12px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Form field focus effects
+        document.querySelectorAll('.form-field input, .form-field select, .form-field textarea').forEach(field => {
+            field.addEventListener('focus', () => {
+                field.parentElement.style.transform = 'translateY(-2px)';
+                field.parentElement.style.boxShadow = '0 8px 24px rgba(45, 42, 50, 0.1)';
+            });
+            
+            field.addEventListener('blur', () => {
+                field.parentElement.style.transform = 'translateY(0)';
+                field.parentElement.style.boxShadow = 'none';
+            });
+        });
+        
+        // Floating artwork interactions
+        document.querySelectorAll('.floating-artwork').forEach(artwork => {
+            artwork.addEventListener('mouseenter', () => {
+                artwork.style.transform = 'scale(1.1) translateY(-10px)';
+                artwork.style.zIndex = '20';
+                artwork.style.opacity = '1';
+            });
+            
+            artwork.addEventListener('mouseleave', () => {
+                artwork.style.transform = 'scale(1) translateY(0)';
+                artwork.style.zIndex = '10';
+                artwork.style.opacity = '0.6';
+            });
+        });
+        
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.hover-lift').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+        
+        // Commission form submission
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Here you would typically send the form data to your backend
+            alert('Thank you for your interest! I\'ll respond within 24-48 hours to discuss your vision.');
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
