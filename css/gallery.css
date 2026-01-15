@@ -1,0 +1,418 @@
+/* Gallery page specific styles - moved from inline styles */
+
+/* Prevent horizontal scrolling */
+body {
+    overflow-x: hidden;
+}
+
+/* Category Button Styles - Horizontal Layout */
+.category-buttons-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.category-buttons-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+.category-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Responsive adjustments for horizontal layout */
+@media (max-width: 640px) {
+    .category-buttons-wrapper {
+        gap: 0.75rem;
+        justify-content: flex-start;
+    }
+
+    .category-btn {
+        padding: 0.6875rem 1.125rem;
+        font-size: 0.8125rem;
+        flex: 1 1 auto;
+        min-width: max-content;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .category-buttons-wrapper {
+        gap: 0.875rem;
+    }
+
+    .category-btn {
+        padding: 0.71875rem 1.25rem;
+        font-size: 0.84375rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .category-buttons-wrapper {
+        gap: 1rem;
+    }
+
+    .category-btn {
+        padding: 0.75rem 1.375rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* Filter controls responsive design */
+.filter-controls-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .filter-controls-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .filter-controls-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Reset button responsive design */
+.reset-button-container {
+    display: flex;
+    align-items: end;
+    width: 100%;
+}
+
+.reset-btn {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+    .reset-btn {
+        padding: 0.875rem 1rem;
+        font-size: 0.8125rem;
+    }
+}
+
+/* Load More button responsive design */
+.load-more-btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: max-content;
+}
+
+@media (max-width: 640px) {
+    .load-more-btn {
+        padding: 0.875rem 1.5rem;
+        font-size: 0.875rem;
+        gap: 0.5rem;
+        width: 100%;
+        max-width: 20rem;
+        justify-content: center;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .load-more-btn {
+        padding: 0.9375rem 1.75rem;
+        font-size: 0.9375rem;
+    }
+}
+
+/* Modal buttons responsive design */
+.modal-action-buttons {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+}
+
+.modal-action-btn {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .modal-action-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .modal-action-btn {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        font-size: 0.8125rem;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .modal-action-btn {
+        font-size: 0.8125rem;
+        padding: 0.6875rem 1.25rem;
+    }
+}
+
+/* Wishlist and share button responsive design */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+@media (max-width: 640px) {
+    .action-btn {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .action-btn svg {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+}
+
+/* Modal responsive adjustments */
+@media (max-width: 640px) {
+    .modal-content {
+        margin: 1rem;
+        max-height: calc(100vh - 2rem);
+    }
+
+    .modal-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .modal-padding {
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+    .modal-content {
+        margin: 2rem;
+        max-height: calc(100vh - 4rem);
+    }
+
+    .modal-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .modal-padding {
+        padding: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .modal-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .modal-padding {
+        padding: 2rem;
+    }
+}
+
+/* 3D artwork hover effects */
+.artwork-3d {
+    transform-style: preserve-3d;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.artwork-3d:hover {
+    transform: translateZ(20px) rotateY(5deg) rotateX(2deg);
+    box-shadow: 0 20px 60px rgba(45, 42, 50, 0.2);
+}
+
+/* Floating animation for gallery items */
+.floating-gallery {
+    animation: gentle-gallery-float 8s ease-in-out infinite;
+}
+
+.floating-gallery:nth-child(2n) {
+    animation-delay: -2s;
+}
+
+.floating-gallery:nth-child(3n) {
+    animation-delay: -4s;
+}
+
+@keyframes gentle-gallery-float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    33% {
+        transform: translateY(-8px);
+    }
+    66% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Filter animation */
+.filter-slide {
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: all 0.4s ease-out;
+}
+
+.filter-slide.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Masonry grid effect */
+.masonry-grid {
+    column-count: 3;
+    column-gap: 2rem;
+    column-fill: balance;
+}
+
+@media (max-width: 1024px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 640px) {
+    .masonry-grid {
+        column-count: 1;
+    }
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 2rem;
+}
+
+/* Search glow effect */
+.search-glow:focus {
+    box-shadow: 0 0 0 3px rgba(184, 197, 214, 0.3);
+}
+
+/* Wishlist heart animation */
+.wishlist-heart {
+    transition: all 0.3s ease;
+}
+
+.wishlist-heart.active {
+    color: #D4A5A5;
+    transform: scale(1.2);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+    backdrop-filter: blur(8px);
+    background: rgba(254, 252, 249, 0.8);
+}
+
+/* Lazy loading placeholder */
+.lazy-placeholder {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading-shimmer 2s infinite;
+}
+
+@keyframes loading-shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Gallery header with proper padding */
+.gallery-header {
+    padding-top: 120px; /* Mobile */
+}
+
+@media (min-width: 769px) {
+    .gallery-header {
+        padding-top: 100px; /* Desktop */
+    }
+}
+
+/* Enhanced mobile gallery experience */
+@media (max-width: 768px) {
+    .masonry-item {
+        margin-bottom: 1.5rem;
+    }
+
+    .masonry-grid {
+        column-gap: 1rem;
+    }
+
+    .category-buttons-wrapper {
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .category-btn {
+        padding: 0.625rem 1rem;
+        font-size: 0.75rem;
+        min-width: auto;
+        flex: none;
+    }
+}
+
+/* Touch-friendly gallery interactions */
+@media (max-width: 768px) {
+    .artwork-3d {
+        transition: all 0.3s ease; /* Faster on mobile for better responsiveness */
+    }
+
+    .artwork-3d:active {
+        transform: scale(0.98); /* Subtle feedback on touch */
+    }
+}
